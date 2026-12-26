@@ -19,10 +19,11 @@
   var spy = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
-      var id = e.target.id;
-      if (id === current || !links[id]) return;
+      // The hero is not a rail stage: back at the top, no stage is current.
+      var id = e.target.classList.contains('hero') ? null : e.target.id;
+      if (id === current || (id && !links[id])) return;
       if (current && links[current]) links[current].removeAttribute('aria-current');
-      links[id].setAttribute('aria-current', 'true');
+      if (id) links[id].setAttribute('aria-current', 'true');
       current = id;
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
@@ -30,6 +31,8 @@
     var el = document.getElementById(id);
     if (el) spy.observe(el);
   });
+  var hero = document.querySelector('.hero');
+  if (hero) spy.observe(hero);
 })();
 
 // Light / dark toggle: flips the effective theme and remembers it in this browser.

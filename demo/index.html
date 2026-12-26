@@ -4,176 +4,463 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>AgriEasy Interactive Sample Demo - Jade Aerospace</title>
+<title>AgriEasy Interactive Demo - Jade Aerospace</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23061418'/%3E%3Cpath d='M4 11V4h7M21 4h7v7M28 21v7h-7M11 28H4v-7' fill='none' stroke='%2351BAC1' stroke-width='2.5'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%2351BAC1'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#061418;--bg2:#0B1D23;--bg3:#0F262E;--ink:#F2F8F8;--ink2:#B4C8CA;--ink3:#7C989C;
-  --jade:#51BAC1;--jade-dim:rgba(81,186,193,.14);--peach:#F6CDB4;--peach-dim:rgba(246,205,180,.13);
-  --rule:rgba(232,243,244,.12);--rule2:rgba(232,243,244,.22);
+  --ground:#061418;
+  --ground-2:#0A1E23;
+  --ground-3:#10292F;
+  --ink:#F2F5F4;
+  --ink-2:#B9CBC9;
+  --ink-3:#7F9A98;
+  --rule:#1E3A40;
+  --rule-2:#2C5158;
+  --jade:#51BAC1;
+  --jade-dim:rgba(81,186,193,.13);
+  --peach:#F6CDB4;
+  --peach-dim:rgba(246,205,180,.13);
+  --on-jade:#061418;
+  --disp:"Space Grotesk","Noto Sans SC",system-ui,sans-serif;
+  --body:"Manrope","Noto Sans SC",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
 }
+
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Manrope',-apple-system,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font:400 15.5px/1.6 var(--body);
+  -webkit-font-smoothing:antialiased;
+  caret-color:var(--jade);
+  accent-color:var(--jade);
+}
+::selection{background:var(--jade);color:var(--on-jade)}
 a{color:var(--jade);text-decoration:none}
 a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+img{display:block;max-width:100%}
+button,input{font-family:inherit;border-radius:0}
+h1,h2,h3{font-family:var(--disp);font-weight:500;margin:0;letter-spacing:-.025em;line-height:1.08}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+:lang(zh-CN){letter-spacing:0;line-height:1.65}
 
+/* Top bar */
 .topbar{
-  border-bottom:1px solid var(--rule);background:rgba(6,20,24,.92);
-  position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--rule);
+  background:rgba(6,20,24,.96);
 }
 .topbar-in{
-  max-width:1120px;margin:0 auto;padding:14px 20px;
+  max-width:1240px;margin:0 auto;padding:13px clamp(16px,3vw,32px);
   display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
 }
 .brand{display:flex;align-items:center;gap:14px}
-.brand img{height:28px;display:block}
-.brand .sep{width:1px;height:18px;background:var(--rule2)}
-.brand span{font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.brand img{height:26px;width:auto}
+.brand .sep{width:1px;height:18px;background:var(--rule-2)}
+.brand span{
+  font:500 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);
+}
 .top-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* Buttons */
 .btn{
-  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;
-  border:1px solid var(--rule2);background:var(--bg2);color:var(--ink);
-  font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
-  cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:8px 14px;border:1px solid var(--rule-2);background:transparent;color:var(--ink);
+  font:500 12.5px var(--disp);letter-spacing:.05em;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;border-radius:0;
+  transition:background .18s,color .18s,border-color .18s;
 }
 .btn:hover{border-color:var(--jade);color:var(--jade);text-decoration:none}
-.btn.primary{background:var(--jade);border-color:var(--jade);color:#061418;font-weight:600}
-.btn.primary:hover{opacity:.9;color:#061418}
+.btn.primary{background:var(--jade);border-color:var(--jade);color:var(--on-jade);font-weight:600}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--on-jade)}
+.btn.sm{padding:6px 11px;font-size:11.5px}
+.btn.active,.btn[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:var(--on-jade);font-weight:600}
+.btn.toggle-btn{background:var(--ground);border-color:var(--rule-2);color:var(--ink-2)}
+.btn.toggle-btn[aria-pressed="true"]{background:var(--jade-dim);border-color:var(--jade);color:var(--jade);font-weight:500}
+.btn.toggle-btn:hover{border-color:var(--jade);color:var(--jade)}
+.btn svg{width:14px;height:14px;flex:none}
 
-.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:28px}
-
-.notice{
-  border:1px solid rgba(246,205,180,.35);border-left:3px solid var(--peach);
-  background:var(--peach-dim);padding:11px 15px;
-  font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--peach);
-  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+/* Layout */
+.wrap{
+  max-width:1240px;margin:0 auto;
+  padding:clamp(24px,3.2vw,40px) clamp(16px,3vw,32px) 48px;
+  display:flex;flex-direction:column;gap:40px;
 }
+
+/* Hero */
+.hero{
+  border-bottom:1px solid var(--rule);
+  padding-bottom:26px;
+  display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:end;
+}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
 .hero h1{
-  margin:8px 0 10px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3.2vw,2.35rem);
-  line-height:1.15;letter-spacing:-.02em;max-width:820px;
+  font-size:clamp(1.75rem,3.4vw,2.65rem);
+  letter-spacing:-.03em;line-height:1.05;
+  max-width:780px;
 }
-.kicker{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
-.hero p{margin:0;color:var(--ink2);max-width:760px}
+.hero p{margin:12px 0 0;color:var(--ink-2);max-width:680px;font-size:15.5px}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  border:1px solid var(--rule);background:var(--ground-2);
+}
+.hero-stats div{padding:12px 14px;border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
+.hero-stats div:nth-child(odd){border-left:0}
+.hero-stats div:nth-child(-n+2){border-top:0}
+.hero-stats b{display:block;font:500 20px/1.1 var(--mono);color:var(--ink)}
+.hero-stats b.jade{color:var(--jade)}
+.hero-stats span{display:block;font:500 11px var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+
+/* Scale bar divider (Jade Space system signature) */
+.scalebar{display:flex;align-items:flex-end;gap:0;height:10px;margin-bottom:16px}
+.scalebar i{flex:0 0 36px;height:5px;border:1px solid var(--ink-3);border-top:0;display:block}
+.scalebar i:nth-child(odd){background:var(--ink-3)}
+.scalebar span{
+  font:500 11.5px var(--disp);color:var(--jade);margin-left:10px;
+  letter-spacing:.08em;text-transform:uppercase;line-height:1;
+}
 
 .section-bar{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:18px;
 }
-.section-bar h2{margin:4px 0 0;font-family:'Space Grotesk',sans-serif;font-size:1.3rem;letter-spacing:-.01em}
+.section-bar h2{font-size:clamp(1.3rem,2.1vw,1.65rem);letter-spacing:-.02em}
 
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
+/* Tabs */
+.tabs{display:flex;gap:1px;flex-wrap:wrap;border:1px solid var(--rule-2);background:var(--rule-2)}
 .tab-btn{
-  font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
-  padding:8px 14px;border:1px solid var(--rule2);background:var(--bg2);color:var(--ink2);cursor:pointer;
+  font:500 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;
+  padding:9px 15px;border:0;
+  background:var(--ground-2);color:var(--ink-2);cursor:pointer;border-radius:0;
+  transition:background .16s,color .16s;
 }
-.tab-btn[aria-selected="true"]{background:var(--jade);border-color:var(--jade);color:#061418;font-weight:600}
+.tab-btn:hover{color:var(--ink);background:var(--ground-3)}
+.tab-btn[aria-selected="true"]{background:var(--jade);color:var(--on-jade);font-weight:600}
+@media (max-width:640px){
+  .tabs{width:100%}
+  .tab-btn{flex:1 1 auto;text-align:center;padding:9px 10px;font-size:11px}
+}
 
-.panel{border:1px solid var(--rule);background:var(--bg2);padding:20px}
-.grid-2{display:grid;grid-template-columns:1.18fr 1fr;gap:20px;align-items:start}
-@media (max-width:860px){.grid-2{grid-template-columns:1fr}}
+/* Panels & grids */
+.panel{border:1px solid var(--rule);background:var(--ground-2);padding:20px}
+@media (max-width:640px){.panel{padding:14px}}
+.grid-2{display:grid;grid-template-columns:1.22fr 1fr;gap:22px;align-items:start}
+@media (max-width:920px){.grid-2{grid-template-columns:1fr}}
 
-.frame{position:relative;border:1px solid var(--rule2);background:#040d10;overflow:hidden}
-.tk{position:absolute;width:10px;height:10px;border-color:var(--jade);border-style:solid;z-index:5;pointer-events:none}
-.tk.tl{top:8px;left:8px;border-width:1.5px 0 0 1.5px}
-.tk.tr{top:8px;right:8px;border-width:1.5px 1.5px 0 0}
-.tk.bl{bottom:8px;left:8px;border-width:0 0 1.5px 1.5px}
-.tk.br{bottom:8px;right:8px;border-width:0 1.5px 1.5px 0}
+/* Scene frame with registration ticks */
+.frame{position:relative;border:1px solid var(--rule-2);background:#040d10;overflow:hidden}
+.tk{position:absolute;width:14px;height:14px;border-color:var(--jade);border-style:solid;z-index:8;pointer-events:none}
+.tk.tl{top:8px;left:8px;border-width:2px 0 0 2px}
+.tk.tr{top:8px;right:8px;border-width:2px 2px 0 0}
+.tk.bl{bottom:8px;left:8px;border-width:0 0 2px 2px}
+.tk.br{bottom:8px;right:8px;border-width:0 2px 2px 0}
 .frame-cap{
-  display:flex;justify-content:space-between;gap:8px;padding:8px 12px;
-  border-top:1px solid var(--rule);background:var(--bg);
-  font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 12px;border-top:1px solid var(--rule);background:var(--ground);
+  font:500 11px var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);
 }
+.frame-cap b{color:var(--ink-2);font-weight:500}
 
-/* Before/after slider */
-.cmp{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;user-select:none}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.cmp .after-layer{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 50%)}
-.cmp .after-layer img{filter:saturate(1.22) contrast(1.08) hue-rotate(-8deg)}
-.cmp svg.poly{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.cmp-divider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--jade);z-index:4;pointer-events:none}
+/* Tags */
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 8px;font:500 11.5px var(--disp);letter-spacing:.07em;text-transform:uppercase;
+  border:1px solid var(--jade);background:var(--jade-dim);color:var(--jade);border-radius:0;
+}
+.tag.warn{border-color:var(--peach);background:var(--peach-dim);color:var(--peach)}
+
+/* EUDR Before/After Wipe Comparison */
+.cmp{
+  position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;
+  user-select:none;-webkit-user-select:none;touch-action:none;cursor:ew-resize;
+  background:#040d10;
+}
+.cmp img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  pointer-events:none;-webkit-user-drag:none;
+}
+.cmp .after-layer{
+  position:absolute;inset:0;overflow:hidden;
+  clip-path:inset(0 0 0 50%);
+  pointer-events:none;
+}
+.cmp svg.poly{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:4;
+}
+.cmp-divider{
+  position:absolute;top:0;bottom:0;left:50%;width:2px;
+  background:var(--jade);z-index:6;pointer-events:none;
+  transform:translateX(-1px);
+}
+.cmp-handle{
+  position:absolute;top:50%;left:50%;
+  width:38px;height:38px;border-radius:0;
+  transform:translate(-50%,-50%);
+  background:rgba(6,20,24,.94);border:1px solid var(--jade);color:var(--jade);
+  display:grid;place-items:center;
+}
+.cmp-handle svg{width:18px;height:18px}
+.cmp.dragging .cmp-handle{background:var(--jade);color:var(--on-jade)}
+
 .cmp-label{
-  position:absolute;top:14px;z-index:4;padding:4px 9px;
-  background:rgba(6,20,24,.82);border:1px solid var(--rule2);
-  font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:var(--ink);
+  position:absolute;top:14px;z-index:5;padding:5px 10px;
+  background:rgba(6,20,24,.88);border:1px solid var(--rule-2);
+  font:500 11px var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);
+  pointer-events:none;
 }
 .cmp-label.l{left:14px}
-.cmp-label.r{right:14px;border-color:rgba(81,186,193,.55);color:var(--jade)}
-.slider-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg3);border-top:1px solid var(--rule)}
-.slider-row label{font-family:'Geist Mono',monospace;font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
-.slider-row input[type=range]{flex:1;accent-color:var(--jade)}
-
-/* Tables & tags */
-.tag{
-  display:inline-block;padding:2px 8px;font-family:'Geist Mono',monospace;font-size:10.5px;
-  letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(81,186,193,.45);
-  background:var(--jade-dim);color:var(--jade);
+.cmp-label.r{right:14px;border-color:var(--jade);color:var(--jade)}
+@media (max-width:560px){
+  .cmp-label{font-size:9.5px;padding:4px 7px;top:10px}
+  .cmp-label.l{left:10px}
+  .cmp-label.r{right:10px}
 }
-.tag.warn{border-color:rgba(246,205,180,.45);background:var(--peach-dim);color:var(--peach)}
-table.audit{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
-table.audit td{padding:8px 4px;border-bottom:1px solid var(--rule);vertical-align:top}
-table.audit tr:last-child td{border-bottom:0}
-table.audit td:first-child{width:42%;color:var(--ink3);font-family:'Geist Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+
+.cmp-hint{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:5;
+  padding:4px 10px;background:rgba(6,20,24,.85);border:1px solid var(--rule-2);
+  font:500 10.5px var(--mono);letter-spacing:.05em;color:var(--ink-2);
+  pointer-events:none;white-space:nowrap;transition:opacity .3s;
+}
+.cmp.interacted .cmp-hint{opacity:0}
+
+.control-bar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px 12px;background:var(--ground-3);border-top:1px solid var(--rule);
+}
+.control-bar label{
+  font:500 11px var(--disp);color:var(--ink-2);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;
+}
+.control-bar input[type=range]{flex:1;min-width:120px;accent-color:var(--jade);cursor:pointer;margin:0}
+.split-readout{font:500 11.5px var(--mono);color:var(--jade);min-width:126px;text-align:right;white-space:nowrap}
+.quick-group{display:flex;gap:0;border:1px solid var(--rule-2)}
+.quick-group .btn{border:0;border-right:1px solid var(--rule-2);padding:5px 9px;font-size:11px;background:var(--ground)}
+.quick-group .btn:last-child{border-right:0}
+.quick-group .btn.active{background:var(--jade);color:var(--on-jade)}
+
+.legend-strip{
+  display:flex;flex-wrap:wrap;gap:10px 16px;padding:8px 12px;
+  border-top:1px solid var(--rule);background:var(--ground);
+  font:500 11px var(--disp);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);
+}
+.legend-strip span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;display:inline-block;flex:none;border:1px solid var(--rule-2)}
+.sw.forest{background:#34D4B4}
+.sw.crop{background:#2B9CA4}
+.sw.soil{background:#183037}
+.sw.clear{background:#F6CDB4}
+
+/* Parcel selector */
+.parcel-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px}
+@media (max-width:600px){.parcel-list{grid-template-columns:1fr}}
+.parcel-btn{
+  text-align:left;padding:10px 11px;border:1px solid var(--rule-2);background:var(--ground);
+  color:var(--ink);cursor:pointer;border-radius:0;display:flex;flex-direction:column;gap:4px;
+  transition:border-color .16s,background .16s;
+}
+.parcel-btn:hover{border-color:var(--ink-3);background:var(--ground-3)}
+.parcel-btn[aria-pressed="true"]{border-color:var(--jade);background:var(--ground-3)}
+.parcel-btn.flagged[aria-pressed="true"]{border-color:var(--peach);background:rgba(246,205,180,.08)}
+.parcel-btn .pid{font:600 12.5px var(--mono);color:var(--ink)}
+.parcel-btn .pmeta{font:400 11.5px var(--mono);color:var(--ink-3)}
+.parcel-btn .pstat{font:500 10.5px var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--jade);margin-top:2px}
+.parcel-btn.flagged .pstat{color:var(--peach)}
+
+/* Ruled Audit Tables */
+table.audit{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+table.audit tr{border-top:1px solid var(--rule)}
+table.audit tr:last-child{border-bottom:1px solid var(--rule)}
+table.audit td{padding:9px 4px;vertical-align:top}
+table.audit td:first-child{
+  width:40%;color:var(--ink-3);font:500 11.5px var(--disp);
+  text-transform:uppercase;letter-spacing:.06em;padding-right:10px;
+}
 table.audit td.val{color:var(--ink);font-weight:500}
-.mono{font-family:'Geist Mono',monospace}
 .audit-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 
-/* Canopy toggle */
-.canopy-wrap{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden}
+/* Tab 2: Optical + SAR Interactive Telemetry */
+.chart-stage{position:relative;padding:18px 18px 10px;background:#07171c}
+.chart-head{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:8px;margin-bottom:10px;
+}
+.chart-svg{width:100%;height:auto;display:block}
+.week-node{cursor:pointer}
+.week-node:focus{outline:none}
+.week-node circle.dot{transition:r .15s,fill .15s}
+.cloud-mask-group{transition:opacity .22s}
+.cloud-mask-group.hidden-mask{opacity:0;pointer-events:none}
+
+.telem-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--rule);background:var(--ground);
+}
+@media (max-width:600px){.telem-strip{grid-template-columns:1fr}}
+.telem-cell{padding:11px 12px;border-left:1px solid var(--rule)}
+.telem-cell:first-child{border-left:0}
+@media (max-width:600px){.telem-cell{border-left:0;border-top:1px solid var(--rule)}.telem-cell:first-child{border-top:0}}
+.telem-cell small{
+  display:block;font:500 10.5px var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);
+}
+.telem-cell b{display:block;font:600 14px var(--mono);color:var(--ink);margin-top:4px}
+.telem-cell b.jade{color:var(--jade)}
+.telem-cell b.peach{color:var(--peach)}
+.telem-cell span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+/* Tab 3: Carbon MRV Canopy */
+.canopy-wrap{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#040d10}
 .canopy-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 .canopy-wrap svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s}
 .canopy-wrap.hide-boxes svg{opacity:0}
+.canopy-badge{
+  position:absolute;top:14px;left:14px;z-index:5;padding:5px 10px;
+  background:rgba(6,20,24,.88);border:1px solid var(--jade);
+  font:500 11px var(--mono);letter-spacing:.05em;color:var(--jade);
+  pointer-events:none;
+}
+.canopy-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--rule);background:var(--ground);
+}
+.canopy-stats div{padding:10px 12px;border-left:1px solid var(--rule)}
+.canopy-stats div:first-child{border-left:0}
+.canopy-stats small{display:block;font:500 10.5px var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.canopy-stats b{display:block;font:600 15px var(--mono);color:var(--jade);margin-top:3px}
 
-/* Phone / Voice Alert Simulator */
-.sim-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:stretch}
-@media (max-width:860px){.sim-grid{grid-template-columns:1fr}}
-.phone-frame{border:1px solid var(--rule2);background:#081216;display:flex;flex-direction:column}
+/* Module 2: Voice Alert Simulator */
+.sim-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sim-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
+@media (max-width:900px){.sim-grid{grid-template-columns:1fr}}
+
+.phone-frame{
+  border:1px solid var(--rule-2);background:#071216;
+  display:flex;flex-direction:column;transition:border-color .25s;
+}
+.phone-frame.highlight-pulse{border-color:var(--jade)}
 .phone-head{
-  padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--bg3);
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--ground-3);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
-.phone-head b{font-family:'Space Grotesk',sans-serif;font-size:15px}
-.phone-body{padding:18px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.phone-head b{font:500 15px var(--disp);color:var(--ink)}
+.phone-sub{font:500 11px var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--jade);margin-top:2px}
+.scenario-bar{
+  display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);background:var(--ground);
+}
+.sc-btn{
+  padding:9px 12px;border:0;border-right:1px solid var(--rule);background:transparent;
+  color:var(--ink-2);text-align:left;cursor:pointer;border-radius:0;
+  transition:background .15s,color .15s;
+}
+.sc-btn:last-child{border-right:0}
+.sc-btn:hover{background:var(--ground-2);color:var(--ink)}
+.sc-btn[aria-pressed="true"]{background:var(--ground-2);color:var(--ink);border-bottom:2px solid var(--jade)}
+.sc-btn b{display:block;font:500 12px var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.sc-btn small{display:block;font:400 11px var(--mono);color:var(--ink-3);margin-top:2px}
+.sc-btn[aria-pressed="true"] b{color:var(--jade)}
+
+.phone-body{padding:18px 16px;display:flex;flex-direction:column;gap:14px;flex:1}
 .bubble{
-  border:1px solid rgba(81,186,193,.35);border-left:3px solid var(--jade);
-  background:var(--bg2);padding:13px 15px;max-width:92%;
+  border:1px solid var(--rule-2);border-left:3px solid var(--jade);
+  background:var(--ground-2);padding:14px 16px;
 }
-.bubble small{display:block;font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--jade);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
-.bubble p{margin:0;color:var(--ink);font-size:14.5px}
-.bubble .tr{margin-top:7px;padding-top:7px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink3)}
+.bubble-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.bubble-meta small{font:500 11px var(--mono);color:var(--jade);letter-spacing:.05em}
+.bubble p{margin:0;color:var(--ink);font-size:15px;line-height:1.55}
+.bubble .tr{
+  margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--ink-2);line-height:1.5;
+}
 
-.audio-box{
-  border:1px solid var(--rule2);background:var(--bg);padding:12px 14px;
-  display:flex;align-items:center;gap:12px;
-}
+/* Voice note: the audio is the message, the text below is its transcript */
+.bubble .audio-row{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.vn-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.vn-len{font:500 11px var(--mono);letter-spacing:.05em;color:var(--ink-3);text-transform:uppercase}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .play-btn{
-  width:40px;height:40px;flex:0 0 40px;border:1px solid var(--jade);background:var(--jade);
-  color:#061418;font-family:'Geist Mono',monospace;font-weight:700;font-size:14px;cursor:pointer;
+  width:42px;height:42px;flex:0 0 42px;border:1px solid var(--jade);background:var(--jade);
+  color:var(--on-jade);display:grid;place-items:center;cursor:pointer;border-radius:0;
+  transition:background .16s,border-color .16s;
 }
-.play-btn:hover{opacity:.9}
-.wave{flex:1;display:flex;align-items:center;gap:3px;height:28px}
-.wave i{display:block;flex:1;background:rgba(81,186,193,.32);height:24%;transition:height .18s}
-.wave.playing i{background:var(--jade);animation:pulse .75s infinite alternate}
-.wave.playing i:nth-child(odd){animation-delay:.15s}
-.wave.playing i:nth-child(3n){animation-delay:.3s}
-@keyframes pulse{from{height:22%}to{height:92%}}
-.audio-time{font-family:'Geist Mono',monospace;font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.play-btn:hover{background:var(--ink);border-color:var(--ink)}
+.play-btn svg{width:17px;height:17px}
 
+.wave-scrub{
+  flex:1;height:36px;display:flex;align-items:center;gap:3px;
+  cursor:pointer;user-select:none;touch-action:none;position:relative;padding:4px 0;
+}
+.wave-scrub i{
+  display:block;flex:1;background:var(--rule-2);
+  transition:background .08s,transform .15s;
+}
+.wave-scrub i.played{background:var(--jade)}
+.wave-scrub i.head{background:var(--ink)}
+
+.audio-time{font:500 12px var(--mono);color:var(--ink-2);white-space:nowrap}
+.speed-btn{
+  padding:3px 9px;border:1px solid var(--rule-2);background:var(--ground-2);color:var(--ink-2);
+  font:500 11.5px var(--mono);cursor:pointer;border-radius:0;
+}
+.speed-btn:hover,.speed-btn[aria-pressed="true"]{border-color:var(--jade);color:var(--jade)}
+
+/* Module 3: Live Sentinel-1 Bridge */
 .bridge{
-  display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center;
-  border:1px solid var(--rule2);border-left:3px solid var(--jade);background:var(--bg2);padding:20px;
+  display:grid;grid-template-columns:1.35fr .85fr;gap:20px;align-items:center;
+  border:1px solid var(--rule-2);border-left:3px solid var(--jade);
+  background:var(--ground-2);padding:22px;
 }
 @media (max-width:780px){.bridge{grid-template-columns:1fr}}
-.bridge h3{margin:4px 0 6px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem}
-.bridge p{margin:0;color:var(--ink2);font-size:14px}
+.bridge h3{margin:0 0 8px;font-size:1.22rem}
+.bridge p{margin:0;color:var(--ink-2);font-size:14.5px}
+.bridge-links{display:flex;flex-direction:column;gap:10px}
+
+/* Quiet minimal footnote */
+.site-foot{
+  border-top:1px solid var(--rule);padding-top:16px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font:400 12px var(--disp);letter-spacing:.04em;color:var(--ink-3);
+}
 
 .tab-pane[hidden]{display:none}
+.print-header{display:none}
+
+/* Clean light-paper Print / PDF Audit Sheet */
 @media print{
-  .topbar,.notice,.tabs,.audit-actions,.slider-row,.sim-section,.bridge{display:none!important}
-  body{background:#fff;color:#111}
-  .panel,.frame{border-color:#ccc;background:#fff}
-  table.audit td{color:#111;border-color:#ddd}
+  @page{margin:14mm;size:A4 landscape}
+  body{background:#fff!important;color:#111!important;font-size:12px;line-height:1.45}
+  .topbar,.hero,.scalebar,.tabs,.parcel-list,.control-bar,.audit-actions,.sim-section,.bridge-section,.site-foot,.cmp-hint{display:none!important}
+  .wrap{max-width:none;padding:0;gap:14px}
+  .section-bar{border-bottom:2px solid #111;margin-bottom:10px;padding-bottom:6px}
+  .section-bar h2{color:#111!important;font-size:18px}
+  .print-header{
+    display:flex!important;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid #999;padding-bottom:6px;margin-bottom:10px;
+    font-family:var(--mono);font-size:10px;color:#333;text-transform:uppercase;
+  }
+  .panel{border:1px solid #bbb!important;background:#fff!important;padding:12px!important}
+  .frame{border:1px solid #888!important;background:#fff!important}
+  .tk{border-color:#0b5f65!important}
+  .frame-cap,.legend-strip,.telem-strip,.canopy-stats{background:#f5f7f7!important;color:#222!important;border-color:#ccc!important}
+  .frame-cap b,.telem-cell b,.canopy-stats b{color:#111!important}
+  .tag{border-color:#0b5f65!important;background:#ebf5f6!important;color:#0b5f65!important}
+  .tag.warn{border-color:#9c4e26!important;background:#fdf2ec!important;color:#9c4e26!important}
+  h3{color:#111!important}
+  p{color:#333!important}
+  table.audit tr{border-color:#ccc!important}
+  table.audit td:first-child{color:#444!important}
+  table.audit td.val{color:#111!important}
+  .cmp-label{background:rgba(255,255,255,.92)!important;color:#111!important;border-color:#666!important}
+  .cmp-handle{display:none!important}
+  .cmp-divider{background:#111!important}
 }
 </style>
 </head>
@@ -183,364 +470,1256 @@ table.audit td.val{color:var(--ink);font-weight:500}
   <div class="topbar-in">
     <div class="brand">
       <img src="../assets/logo-white.png" alt="Jade Space">
-      <span class="sep"></span>
-      <span>AgriEasy · Interactive Sample Demo</span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>AgriEasy · Interactive Demo</span>
     </div>
     <div class="top-links">
-      <a class="btn" href="https://jadeaerospace.com/" target="_blank" rel="noopener">Main Site ↗</a>
-      <a class="btn primary" href="https://rheality.space/demo/" target="_blank" rel="noopener">Live Sentinel-1 Radar Demo ↗</a>
+      <a class="btn sm" href="../">
+        Main Site
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+      </a>
+      <a class="btn sm" href="https://rheality.space/demo/" target="_blank" rel="noopener">
+        Live Sentinel-1 Demo
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+      </a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="notice">
-    <span>ILLUSTRATIVE SAMPLE OUTPUT · CLIENT PILOT DATA UNDER NDA · AUTOMATED AGRIEASY V1 IN PROGRESS</span>
-    <span>JADE AEROSPACE LIMITED (HONG KONG)</span>
-  </div>
-
   <section class="hero">
-    <div class="kicker">GeoAI Verification &amp; Smallholder Alert Preview</div>
-    <h1>Two outputs from one satellite run: audit-ready compliance documents and phone voice alerts.</h1>
-    <p>Inspect sample institutional compliance reports across EUDR deforestation, optical+SAR crop insurance, and carbon MRV tree counts, then play the local-language WhatsApp and WeChat voice alerts generated for farmers.</p>
+    <div>
+      <h1>One stream of satellite data, two outputs: compliance packs for buyers and voice alerts for farmers.</h1>
+      <p>Inspect a sample EUDR deforestation check, 12 weeks of optical and SAR crop-insurance data and a carbon MRV tree count, then play the voice alerts a smallholder would receive in Brazilian Portuguese or Mandarin. Parcels, figures and alerts on this page are samples built in the format of our pilot deliverables.</p>
+    </div>
+    <div class="hero-stats" aria-label="Demo scope summary">
+      <div><b class="jade">3</b><span>Compliance Modules</span></div>
+      <div><b>4</b><span>Sample Voice Alerts</span></div>
+      <div><b>0.5 m</b><span>Audit Imagery on Flags</span></div>
+      <div><b class="jade">$0</b><span>Cost to Farmers</span></div>
+    </div>
   </section>
 
-  <!-- ==================== MODULE 1: COMPLIANCE REPORT INSPECTOR ==================== -->
-  <section>
+  <!-- ==================== MODULE 01: COMPLIANCE REPORT INSPECTOR ==================== -->
+  <section id="compliance-inspector">
+    <div class="scalebar" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+      <span>01 / Paying Buyer Output (B2B)</span>
+    </div>
+    <div class="print-header">
+      <span>Jade Aerospace Limited (Hong Kong) · AgriEasy Sample Compliance Pack</span>
+      <span id="print-timestamp">Audit Preview · Non-Commercial Sample</span>
+    </div>
     <div class="section-bar">
-      <div>
-        <div class="kicker">01 / Paying Buyer Output (B2B)</div>
-        <h2>Institutional Compliance Report Inspector</h2>
-      </div>
-      <div class="tabs" role="tablist">
-        <button class="tab-btn" type="button" data-pane="p-eudr" aria-selected="true">EUDR Coffee Export</button>
-        <button class="tab-btn" type="button" data-pane="p-ins" aria-selected="false">Optical + SAR Insurance</button>
-        <button class="tab-btn" type="button" data-pane="p-mrv" aria-selected="false">Carbon MRV Tree Count</button>
+      <h2>Institutional Compliance Report Inspector</h2>
+      <div class="tabs" role="tablist" aria-label="Compliance report modules">
+        <button class="tab-btn" type="button" role="tab" id="tab-eudr" data-pane="p-eudr" aria-selected="true" aria-controls="p-eudr">EUDR Coffee Export</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-ins" data-pane="p-ins" aria-selected="false" aria-controls="p-ins">Optical + SAR Insurance</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-mrv" data-pane="p-mrv" aria-selected="false" aria-controls="p-mrv">Carbon MRV Tree Count</button>
       </div>
     </div>
 
     <!-- PANE 1: EUDR -->
-    <div class="panel tab-pane" id="p-eudr">
+    <div class="panel tab-pane" id="p-eudr" role="tabpanel" aria-labelledby="tab-eudr">
       <div class="grid-2">
         <div class="frame">
-          <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
-          <div class="cmp" id="eudr-cmp">
-            <img src="../assets/orbit-fields.jpg" alt="2020 baseline satellite scene">
+          <div class="cmp" id="eudr-cmp" aria-label="Drag left or right to compare Dec 2020 optical baseline against Nov 2026 GeoAI classification">
+            <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+            <img src="./img/eudr-2020-rgb.jpg" alt="Dec 2020 optical RGB satellite baseline" draggable="false">
             <div class="after-layer" id="eudr-after">
-              <img src="../assets/orbit-fields.jpg" alt="2026 verified satellite scene">
+              <img src="./img/eudr-2026-geoai.jpg" alt="Nov 2026 GeoAI spectral NDVI and deforestation classification overlay" draggable="false">
             </div>
-            <svg class="poly" viewBox="0 0 800 500" preserveAspectRatio="none">
-              <polygon points="185,115 585,95 645,355 215,395" fill="rgba(81,186,193,0.12)" stroke="#51BAC1" stroke-width="2.5" stroke-dasharray="8 5"/>
-              <circle cx="185" cy="115" r="4.5" fill="#51BAC1"/>
-              <circle cx="585" cy="95" r="4.5" fill="#51BAC1"/>
-              <circle cx="645" cy="355" r="4.5" fill="#51BAC1"/>
-              <circle cx="215" cy="395" r="4.5" fill="#51BAC1"/>
-              <text x="200" y="142" fill="#F2F8F8" font-family="Geist Mono, monospace" font-size="13">PARCEL ID: BR-BA-0412 (24.6 HA)</text>
-            </svg>
-            <div class="cmp-divider" id="eudr-div"></div>
-            <div class="cmp-label l">DEC 2020 BASELINE</div>
-            <div class="cmp-label r">NOV 2026 VERIFIED</div>
+            <svg class="poly" id="eudr-svg" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="cmp-divider" id="eudr-div">
+              <div class="cmp-handle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+                  <path d="M9 7l-5 5 5 5M15 7l5 5-5 5M4 12h16"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cmp-label l">DEC 2020 OPTICAL RGB</div>
+            <div class="cmp-label r">NOV 2026 GEOAI NDVI</div>
+            <div class="cmp-hint" id="eudr-hint">DRAG IMAGE TO WIPE</div>
           </div>
-          <div class="slider-row">
-            <label for="eudr-range">Compare 2020 vs 2026</label>
-            <input id="eudr-range" type="range" min="10" max="90" value="50">
+
+          <div class="control-bar">
+            <label for="eudr-range">Wipe Split</label>
+            <input id="eudr-range" type="range" min="0" max="100" value="50" aria-label="EUDR before and after wipe slider">
+            <span class="split-readout" id="eudr-readout">50% RGB / 50% AI</span>
+            <div class="quick-group" role="group" aria-label="Quick wipe presets">
+              <button type="button" class="btn sm" data-wipe="100">Raw (0% AI)</button>
+              <button type="button" class="btn sm active" data-wipe="50">50% Split</button>
+              <button type="button" class="btn sm" data-wipe="0">100% GeoAI</button>
+            </div>
           </div>
+
+          <div class="legend-strip" aria-label="GeoAI spectral classification key">
+            <span><i class="sw forest"></i>Dense Native Forest</span>
+            <span><i class="sw crop"></i>Managed Coffee Canopy</span>
+            <span><i class="sw soil"></i>Non-Forest Soil</span>
+            <span><i class="sw clear"></i>Flagged Clearing</span>
+          </div>
+
           <div class="frame-cap">
-            <span>Illustrative Polygon · Bahia Coffee Belt</span>
-            <span>Optical + SAR Multi-Date Check</span>
+            <span id="eudr-cap-left">Sample scene · Bahia / Minas Gerais border</span>
+            <b>Optical + SAR Multi-Date Check</b>
           </div>
         </div>
 
         <div>
-          <span class="tag">Compliant · Reg (EU) 2023/1115</span>
-          <h3 style="margin:10px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;">EUDR Due-Diligence Statement Pack</h3>
-          <p style="margin:0;color:var(--ink2);font-size:13.5px;">Structured compliance summary formatted for European customs clearance and export trade finance desks.</p>
-          <table class="audit">
+          <span class="tag" id="eudr-badge">Compliant · Reg (EU) 2023/1115</span>
+          <h3 style="margin:10px 0 4px;font-size:1.2rem;">EUDR Due-Diligence Statement Pack</h3>
+          <p style="margin:0;color:var(--ink-2);font-size:14px;">Select a sample export parcel below to inspect polygon verification, spectral canopy change, and customs audit metadata.</p>
+
+          <div class="parcel-list" role="group" aria-label="Sample EUDR export parcels">
+            <button type="button" class="parcel-btn" data-parcel="BR-BA-0412" aria-pressed="true">
+              <span class="pid">BR-BA-0412</span>
+              <span class="pmeta">24.6 ha · Bahia</span>
+              <span class="pstat">Compliant</span>
+            </button>
+            <button type="button" class="parcel-btn" data-parcel="BR-MG-0189" aria-pressed="false">
+              <span class="pid">BR-MG-0189</span>
+              <span class="pmeta">41.2 ha · Minas Gerais</span>
+              <span class="pstat">Compliant</span>
+            </button>
+            <button type="button" class="parcel-btn flagged" data-parcel="BR-BA-0507" aria-pressed="false">
+              <span class="pid">BR-BA-0507</span>
+              <span class="pmeta">18.4 ha · Bahia</span>
+              <span class="pstat">Flagged · 2.2 ha</span>
+            </button>
+          </div>
+
+          <table class="audit" aria-label="EUDR parcel audit details">
+            <tr><td>Parcel ID &amp; Region</td><td class="val mono" id="eudr-val-id">BR-BA-0412 · Bahia · Terraced coffee</td></tr>
             <tr><td>Cutoff Date Check</td><td class="val">31 Dec 2020 baseline vs. Nov 2026</td></tr>
-            <tr><td>Forest Loss Post-2020</td><td class="val mono" style="color:var(--jade)">0.00% (0.00 ha cleared)</td></tr>
-            <tr><td>Parcel Geometry</td><td class="val mono">24.6 ha · GeoJSON SHA-256 verified</td></tr>
-            <tr><td>Sensor Pipeline</td><td class="val">Wide-area optical/SAR screen + 0.5 m audit check</td></tr>
-            <tr><td>Audit Reproducibility</td><td class="val">Deterministic L1/L2 radiometric log attached</td></tr>
-            <tr><td>Institutional Status</td><td class="val"><span class="tag">Cleared for Export Desk</span></td></tr>
+            <tr><td>Forest Loss Post-2020</td><td class="val mono" id="eudr-val-loss" style="color:var(--jade)">0.00 ha (0.0% of parcel)</td></tr>
+            <tr><td>Parcel Geometry</td><td class="val mono" id="eudr-val-geom">24.6 ha · 8-vertex GeoJSON</td></tr>
+            <tr><td>GeoJSON SHA-256</td><td class="val mono" id="eudr-val-hash" style="font-size:12px">9f4c2a81e7b044f2...c81a3d14</td></tr>
+            <tr><td>Sensor Pipeline</td><td class="val" id="eudr-val-sensor">Wide-area optical/SAR screen + 0.5 m audit check</td></tr>
+            <tr><td>Export Desk Status</td><td class="val" id="eudr-val-status"><span class="tag">Cleared for Export Desk</span></td></tr>
           </table>
+
           <div class="audit-actions">
-            <button type="button" class="btn primary" onclick="window.print()">Print / Save Sample Audit PDF</button>
+            <button type="button" class="btn primary" id="btn-print-pdf">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2.5V7h11v5H12M4 10h8v4H4z"/></svg>
+              Print / Save Sample Audit PDF
+            </button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- PANE 2: INSURANCE -->
-    <div class="panel tab-pane" id="p-ins" hidden>
-      <div class="grid-2">
-        <div class="frame" style="padding:18px 18px 10px;background:#07171c">
-          <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-            <span class="mono" style="font-size:11px;color:var(--ink2);letter-spacing:.08em">PLOT 4 · 12-WEEK OPTICAL NDVI VS. SAR MOISTURE INDEX</span>
-            <span class="tag warn">Cloud Blackout Wk 6-8</span>
-          </div>
-          <svg viewBox="0 0 640 310" style="width:100%;height:auto;display:block">
-            <!-- Cloud blackout band -->
-            <rect x="290" y="24" width="145" height="236" fill="rgba(246,205,180,0.10)" stroke="rgba(246,205,180,0.35)" stroke-dasharray="4 4"/>
-            <text x="304" y="44" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="11">TROPICAL CLOUD COVER</text>
-            <text x="304" y="59" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="10">Optical blind · SAR active</text>
-            <!-- Grid lines -->
-            <line x1="48" y1="260" x2="615" y2="260" stroke="rgba(232,243,244,0.22)"/>
-            <line x1="48" y1="200" x2="615" y2="200" stroke="rgba(232,243,244,0.08)"/>
-            <line x1="48" y1="140" x2="615" y2="140" stroke="rgba(232,243,244,0.08)"/>
-            <line x1="48" y1="80" x2="615" y2="80" stroke="rgba(232,243,244,0.08)"/>
-            <!-- Trigger threshold -->
-            <line x1="48" y1="188" x2="615" y2="188" stroke="#F6CDB4" stroke-width="1.2" stroke-dasharray="6 4"/>
-            <text x="56" y="182" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="10">EARLY STRESS TRIGGER THRESHOLD</text>
-            <!-- Optical NDVI line (breaks during cloud blackout) -->
-            <polyline points="60,115 110,110 160,104 210,108 260,114" fill="none" stroke="#9EB9BC" stroke-width="2.5"/>
-            <polyline points="460,192 510,204 560,170 605,154" fill="none" stroke="#9EB9BC" stroke-width="2.5"/>
-            <!-- SAR Radar continuous line -->
-            <polyline points="60,122 110,118 160,112 210,115 260,124 310,148 360,174 410,196 460,202 510,198 560,164 605,146" fill="none" stroke="#51BAC1" stroke-width="3"/>
-            <circle cx="410" cy="196" r="6" fill="#F6CDB4" stroke="#061418" stroke-width="2"/>
-            <text x="422" y="216" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="11">WK 8 ALERT FIRED</text>
-            <!-- Week labels -->
-            <g fill="#7C989C" font-family="Geist Mono, monospace" font-size="10">
-              <text x="52" y="280">W1</text><text x="152" y="280">W3</text><text x="252" y="280">W5</text>
-              <text x="352" y="280">W7</text><text x="452" y="280">W9</text><text x="552" y="280">W11</text>
-            </g>
-            <!-- Legend -->
-            <rect x="52" y="290" width="12" height="3" fill="#51BAC1"/><text x="70" y="295" fill="#B4C8CA" font-family="Geist Mono, monospace" font-size="10">SAR Radar (All-Weather)</text>
-            <rect x="245" y="290" width="12" height="3" fill="#9EB9BC"/><text x="263" y="295" fill="#B4C8CA" font-family="Geist Mono, monospace" font-size="10">Optical NDVI (Cloud-Limited)</text>
-          </svg>
-          <div class="frame-cap" style="margin:10px -18px -10px">
-            <span>Tiered Screening: Continuous SAR + Flagged Optical</span>
-            <span>Plot 4 Alert Triggered</span>
-          </div>
-        </div>
-
-        <div>
-          <span class="tag warn">Action Triggered · Plot 4</span>
-          <h3 style="margin:10px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;">Parametric Crop Insurance Monitor</h3>
-          <p style="margin:0;color:var(--ink2);font-size:13.5px;">All-weather SAR radar bridges multi-week tropical cloud cover so insurers detect moisture anomalies early and verify claim boundaries without sending field adjusters to every small farm.</p>
-          <table class="audit">
-            <tr><td>Portfolio Coverage</td><td class="val">Illustrative 4,200 smallholders (100,000 ha)</td></tr>
-            <tr><td>Anomaly Detected</td><td class="val mono" style="color:var(--peach)">Plot 4 · -18% SAR soil-moisture index (Wk 8)</td></tr>
-            <tr><td>Farmer Dispatch</td><td class="val">Automated voice alert sent via WhatsApp / WeChat</td></tr>
-            <tr><td>Tiered COGS Target</td><td class="val mono">&lt;US$0.25 / ha / yr (0.5 m tasked only on flags)</td></tr>
-            <tr><td>Claim Verification</td><td class="val">Timestamped optical+SAR bundle for underwriter</td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- PANE 3: CARBON MRV -->
-    <div class="panel tab-pane" id="p-mrv" hidden>
+    <!-- PANE 2: OPTICAL + SAR INSURANCE -->
+    <div class="panel tab-pane" id="p-ins" role="tabpanel" aria-labelledby="tab-ins" hidden>
       <div class="grid-2">
         <div class="frame">
-          <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
-          <div class="canopy-wrap" id="canopy-wrap">
-            <img src="../assets/farmland.jpg" alt="Reforestation parcel aerial view">
-            <svg viewBox="0 0 800 500" preserveAspectRatio="none">
-              <rect x="110" y="95" width="580" height="310" fill="rgba(81,186,193,0.08)" stroke="#51BAC1" stroke-width="2" stroke-dasharray="6 4"/>
-              <g fill="none" stroke="#51BAC1" stroke-width="1.8">
-                <circle cx="190" cy="170" r="22"/><circle cx="245" cy="155" r="18"/><circle cx="305" cy="185" r="24"/>
-                <circle cx="370" cy="160" r="20"/><circle cx="430" cy="190" r="23"/><circle cx="495" cy="165" r="19"/>
-                <circle cx="565" cy="180" r="25"/><circle cx="625" cy="155" r="18"/>
-                <circle cx="215" cy="255" r="24"/><circle cx="285" cy="270" r="20"/><circle cx="350" cy="245" r="22"/>
-                <circle cx="425" cy="275" r="25"/><circle cx="505" cy="255" r="21"/><circle cx="585" cy="270" r="23"/>
-                <circle cx="250" cy="340" r="21"/><circle cx="335" cy="335" r="24"/><circle cx="445" cy="345" r="20"/><circle cx="545" cy="335" r="22"/>
+          <div class="chart-stage">
+            <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+            <div class="chart-head">
+              <span class="mono" style="font-size:11.5px;color:var(--ink-2);letter-spacing:.06em">PLOT 4 · 12-WEEK OPTICAL NDVI VS. SAR MOISTURE</span>
+              <span class="tag warn" id="ins-chart-badge">WK 8 · SAR ALERT FIRED</span>
+            </div>
+
+            <svg id="ins-svg" class="chart-svg" viewBox="0 0 640 315" role="img" aria-label="12-week interactive chart comparing optical NDVI and all-weather SAR moisture">
+              <!-- Cloud cover blackout mask (Wk 6-8) -->
+              <g id="cloud-mask-group" class="cloud-mask-group">
+                <defs>
+                  <pattern id="cloud-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(246,205,180,0.22)" stroke-width="2"/>
+                  </pattern>
+                </defs>
+                <rect x="285" y="22" width="150" height="238" fill="url(#cloud-hatch)" stroke="rgba(246,205,180,0.48)" stroke-dasharray="4 4"/>
+                <rect x="285" y="22" width="150" height="238" fill="rgba(246,205,180,0.06)"/>
+                <rect x="291" y="28" width="138" height="34" fill="rgba(6,20,24,0.88)" stroke="rgba(246,205,180,0.45)"/>
+                <text x="360" y="42" text-anchor="middle" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="9.5">TROPICAL CLOUD COVER</text>
+                <text x="360" y="55" text-anchor="middle" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="9">91-94% · Optical blind</text>
               </g>
-              <text x="124" y="122" fill="#F2F8F8" font-family="Geist Mono, monospace" font-size="13">GEOAI CANOPY DETECTION · SAMPLE STAND OVERLAY</text>
+
+              <!-- Y-axis grid -->
+              <line x1="48" y1="260" x2="616" y2="260" stroke="#2C5158"/>
+              <line x1="48" y1="200" x2="616" y2="200" stroke="#1E3A40"/>
+              <line x1="48" y1="140" x2="616" y2="140" stroke="#1E3A40"/>
+              <line x1="48" y1="80" x2="616" y2="80" stroke="#1E3A40"/>
+              <g fill="#7F9A98" font-family="Geist Mono, monospace" font-size="9.5" text-anchor="end">
+                <text x="42" y="83">85%</text>
+                <text x="42" y="143">65%</text>
+                <text x="42" y="203">45%</text>
+                <text x="42" y="263">25%</text>
+              </g>
+
+              <!-- Early stress trigger threshold (45% = y 200) -->
+              <line x1="48" y1="200" x2="616" y2="200" stroke="#F6CDB4" stroke-width="1.2" stroke-dasharray="6 4"/>
+              <text x="54" y="194" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="9.5">EARLY STRESS TRIGGER THRESHOLD (45%)</text>
+
+              <!-- Active week vertical guide line (starts below the cloud label box, y 62) -->
+              <line id="ins-cursor" x1="410" y1="68" x2="410" y2="260" stroke="#51BAC1" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+              <!-- Optical NDVI line (broken during Wk 6-8 cloud blackout) -->
+              <polyline id="ins-opt-1" points="60,113 110,107 160,101 210,104 260,110" fill="none" stroke="#9EB9BC" stroke-width="2.2"/>
+              <line id="ins-opt-gap" x1="260" y1="110" x2="460" y2="188" stroke="#7F9A98" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.55"/>
+              <polyline id="ins-opt-2" points="460,188 510,194 560,152 610,131" fill="none" stroke="#9EB9BC" stroke-width="2.2"/>
+
+              <!-- All-Weather SAR Soil-Moisture line (continuous across Wk 1-12) -->
+              <polyline points="60,119 110,113 160,107 210,110 260,119 310,146 360,179 410,212 460,218 510,203 560,152 610,128" fill="none" stroke="#51BAC1" stroke-width="3"/>
+
+              <!-- Interactive clickable week nodes (populated by JS) -->
+              <g id="ins-nodes"></g>
+
+              <!-- X-axis week ticks -->
+              <g id="ins-xlabels" fill="#7F9A98" font-family="Geist Mono, monospace" font-size="10" text-anchor="middle"></g>
+
+              <!-- Legend -->
+              <rect x="52" y="294" width="14" height="3" fill="#51BAC1"/>
+              <text x="72" y="299" fill="#B9CBC9" font-family="Geist Mono, monospace" font-size="10">SAR Moisture Index (All-Weather)</text>
+              <rect x="292" y="294" width="14" height="3" fill="#9EB9BC"/>
+              <text x="312" y="299" fill="#B9CBC9" font-family="Geist Mono, monospace" font-size="10">Optical NDVI ×100 (Blocked Wk 6-8)</text>
             </svg>
           </div>
-          <div class="slider-row" style="justify-content:space-between">
-            <label>GeoAI Tree-Canopy Overlay</label>
-            <button type="button" class="btn" id="toggle-canopy">Hide Detection Overlay</button>
+
+          <!-- Live per-week telemetry collar -->
+          <div class="telem-strip" aria-live="polite">
+            <div class="telem-cell">
+              <small>Optical NDVI (Sentinel-2)</small>
+              <b id="telem-opt" class="peach">BLOCKED · 92% CLOUD</b>
+              <span id="telem-opt-sub">Optical sensor blind to canopy</span>
+            </div>
+            <div class="telem-cell">
+              <small>SAR Soil Moisture · Δ vs. Norm</small>
+              <b id="telem-sar" class="peach">41% (-18% Δ)</b>
+              <span id="telem-sar-sub">Crossed 45% trigger threshold</span>
+            </div>
+            <div class="telem-cell">
+              <small>Week Status</small>
+              <b id="telem-status" class="peach">WK 8 · ALERT FIRED</b>
+              <span id="telem-status-sub">Plot 4 voice dispatch sent</span>
+            </div>
           </div>
+
+          <div class="control-bar">
+            <label for="ins-week-range">Week <span id="ins-week-num" class="mono">8</span> / 12</label>
+            <input id="ins-week-range" type="range" min="1" max="12" value="8" aria-label="Scrub monitoring week 1 to 12">
+            <div class="quick-group" role="group" aria-label="Jump to key weeks">
+              <button type="button" class="btn sm" data-jump-week="4">Wk 4 Clear</button>
+              <button type="button" class="btn sm" data-jump-week="7">Wk 7 Cloud</button>
+              <button type="button" class="btn sm active" data-jump-week="8">Wk 8 Trigger</button>
+            </div>
+            <button type="button" class="btn sm toggle-btn" id="toggle-cloud" aria-pressed="true">Hide Cloud Cover Mask</button>
+          </div>
+
           <div class="frame-cap">
-            <span>Native-Tree Reforestation Stand</span>
-            <span>Automated Tree Count + Biomass MRV</span>
+            <span>Tiered Screening · Continuous SAR + Flagged Optical</span>
+            <b id="ins-cap-right">Week 8 Active Telemetry</b>
           </div>
         </div>
 
         <div>
-          <span class="tag">MRV Audit Ready</span>
-          <h3 style="margin:10px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;">Community Carbon MRV Verification</h3>
-          <p style="margin:0;color:var(--ink2);font-size:13.5px;">Replaces expensive manual field surveys so rural communities replanting native trees can produce audit-grade stand counts for carbon credit buyers.</p>
-          <table class="audit">
-            <tr><td>Verified Native Trees</td><td class="val mono" style="color:var(--jade)">14,820 stems (sample parcel cluster)</td></tr>
-            <tr><td>Canopy Growth (24 mo)</td><td class="val mono">+19.4% canopy cover vs. baseline</td></tr>
-            <tr><td>Ground-Truth Method</td><td class="val">GeoAI crown segmentation calibrated on field plots</td></tr>
-            <tr><td>Verification Cost</td><td class="val">Fraction of manual forestry team audits</td></tr>
+          <span class="tag warn" id="ins-side-tag">Action Triggered · Plot 4</span>
+          <h3 style="margin:10px 0 6px;font-size:1.2rem;">Parametric Crop Insurance Monitor</h3>
+          <p style="margin:0;color:var(--ink-2);font-size:14px;">Click any week node or drag the scrubber to see how all-weather SAR radar tracks soil moisture through tropical cloud blackouts when optical satellites go blind.</p>
+
+          <table class="audit" aria-label="Insurance telemetry summary">
+            <tr><td>Portfolio Sample</td><td class="val">4,200 smallholders (100,000 ha)</td></tr>
+            <tr><td>Selected Epoch</td><td class="val mono" id="ins-tbl-week">Week 8 · Cloud cover 92%</td></tr>
+            <tr><td>Optical Observation</td><td class="val mono" id="ins-tbl-opt" style="color:var(--peach)">BLOCKED · 92% CLOUD</td></tr>
+            <tr><td>SAR Radar Signal</td><td class="val mono" id="ins-tbl-sar" style="color:var(--peach)">41% moisture (-18% anomaly)</td></tr>
+            <tr><td>Farmer Dispatch</td><td class="val" id="ins-tbl-dispatch">Automated voice alert fired for Plot 4</td></tr>
+            <tr><td>Tiered COGS Target</td><td class="val mono">&lt;US$0.25 / ha / yr (0.5 m tasked on flags)</td></tr>
+          </table>
+
+          <div class="audit-actions">
+            <button type="button" class="btn primary" id="btn-jump-voice">
+              Hear Plot 4 Farmer Voice Alert
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 3: CARBON MRV TREE COUNT -->
+    <div class="panel tab-pane" id="p-mrv" role="tabpanel" aria-labelledby="tab-mrv" hidden>
+      <div class="grid-2">
+        <div class="frame">
+          <div class="canopy-wrap" id="canopy-wrap">
+            <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+            <img id="mrv-img" src="./img/mrv-2026.jpg" alt="Tropical reforestation stand canopy view">
+            <svg id="mrv-svg" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="canopy-badge" id="mrv-scene-badge">2026 VERIFIED · 48 SAMPLE CROWNS DETECTED</div>
+          </div>
+
+          <div class="canopy-stats" aria-live="polite">
+            <div><small>Canopy Cover</small><b id="mrv-stat-cover">77.6%</b></div>
+            <div><small>Verified Stems</small><b id="mrv-stat-stems">14,820</b></div>
+            <div><small>Estimated Biomass</small><b id="mrv-stat-co2">5,640 tCO2e</b></div>
+          </div>
+
+          <div class="control-bar">
+            <label for="mrv-year-range">Epoch</label>
+            <input id="mrv-year-range" type="range" min="2022" max="2026" step="2" value="2026" aria-label="Carbon MRV verification year scrubber">
+            <div class="quick-group" role="group" aria-label="Select MRV verification year">
+              <button type="button" class="btn sm" data-mrv-year="2022">2022 Baseline</button>
+              <button type="button" class="btn sm" data-mrv-year="2024">2024 Mid-Term</button>
+              <button type="button" class="btn sm active" data-mrv-year="2026">2026 Verified</button>
+            </div>
+            <button type="button" class="btn sm toggle-btn" id="toggle-canopy" aria-pressed="true">Hide Detection Overlay</button>
+          </div>
+
+          <div class="frame-cap">
+            <span>Sample scene · Native-tree reforestation stand</span>
+            <b id="mrv-cap-right">2026 Verified Canopy Count</b>
+          </div>
+        </div>
+
+        <div>
+          <span class="tag" id="mrv-badge">MRV Audit Ready · 2026</span>
+          <h3 style="margin:10px 0 6px;font-size:1.2rem;">Community Carbon MRV Verification</h3>
+          <p style="margin:0;color:var(--ink-2);font-size:14px;">Scrub from 2022 baseline to 2026 verified canopy to inspect automated native-tree crown detection and biomass accounting across the replanted stand.</p>
+
+          <table class="audit" aria-label="Carbon MRV metrics">
+            <tr><td>Survey Epoch</td><td class="val mono" id="mrv-tbl-epoch">2026 Verified (48-month check)</td></tr>
+            <tr><td>Verified Native Trees</td><td class="val mono" id="mrv-tbl-stems" style="color:var(--jade)">14,820 stems (sample cluster)</td></tr>
+            <tr><td>Canopy Coverage</td><td class="val mono" id="mrv-tbl-cover">77.6% (+19.4% vs. 2022)</td></tr>
+            <tr><td>Estimated Biomass</td><td class="val mono" id="mrv-tbl-co2">5,640 tCO2e (+2,520 tCO2e)</td></tr>
+            <tr><td>Detected Sample Crowns</td><td class="val mono" id="mrv-tbl-crowns">48 verified crowns (+28 since 2022)</td></tr>
+            <tr><td>Calibration Method</td><td class="val">GeoAI crown segmentation anchored to field plots</td></tr>
           </table>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== MODULE 2: FARMER VOICE ALERT SIMULATOR ==================== -->
-  <section class="sim-section">
+  <!-- ==================== MODULE 02: FARMER VOICE ALERT SIMULATOR ==================== -->
+  <section class="sim-section" id="voice-simulator">
+    <div class="scalebar" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+      <span>02 / End-User Output (Free for Farmers)</span>
+    </div>
     <div class="section-bar">
-      <div>
-        <div class="kicker">02 / End-User Output (Free for Farmers)</div>
-        <h2>WhatsApp &amp; WeChat Voice Alert Simulator</h2>
-      </div>
-      <div class="tabs">
-        <button class="tab-btn" type="button" id="btn-wa" aria-selected="true">WhatsApp · Brazil (PT-BR)</button>
-        <button class="tab-btn" type="button" id="btn-wc" aria-selected="false">WeChat · China (ZH-CN)</button>
+      <h2>WhatsApp &amp; WeChat Voice Alert Simulator</h2>
+      <div class="tabs" role="tablist" aria-label="Messaging channel selector">
+        <button class="tab-btn" type="button" role="tab" id="btn-wa" data-channel="wa" aria-selected="true">WhatsApp · Brazil (PT-BR)</button>
+        <button class="tab-btn" type="button" role="tab" id="btn-wc" data-channel="wc" aria-selected="false">WeChat · China (ZH-CN)</button>
       </div>
     </div>
 
     <div class="sim-grid">
-      <div class="phone-frame">
+      <div class="phone-frame" id="phone-frame">
         <div class="phone-head">
           <div>
-            <b id="ch-title">AgriEasy · WhatsApp Alert</b>
-            <div class="mono" id="ch-sub" style="font-size:11px;color:var(--jade)">BRAZIL · PORTUGUESE VOICE + TEXT</div>
+            <b id="ch-title">AgriEasy · WhatsApp Voice Alert</b>
+            <div class="phone-sub" id="ch-sub">BRAZIL · PORTUGUESE VOICE NOTE + TEXT</div>
           </div>
           <span class="tag">Free · Zero App</span>
         </div>
+
+        <div class="scenario-bar" role="group" aria-label="Alert scenario selector">
+          <button type="button" class="sc-btn" id="btn-sc-stress" data-scenario="stress" aria-pressed="true">
+            <b>Plot 4 · Early Water Stress</b>
+            <small>SAR soil-moisture trigger</small>
+          </button>
+          <button type="button" class="sc-btn" id="btn-sc-rain" data-scenario="rain" aria-pressed="false">
+            <b>Plot 9 · Heavy Rain Prep</b>
+            <small>48-hour radar rainfall warning</small>
+          </button>
+        </div>
+
         <div class="phone-body">
           <div class="bubble">
-            <small id="msg-meta">SATELLITE ALERT · PLOT 4 · 06:30 BRT</small>
-            <p id="msg-native">"Alerta AgriEasy: Talhão 4 apresenta estresse hídrico inicial detectado por satélite. Recomenda-se irrigar hoje."</p>
-            <div class="tr" id="msg-en">EN: "AgriEasy alert: Plot 4 shows early water stress detected by satellite. Irrigate today."</div>
+            <div class="bubble-meta">
+              <small id="msg-meta">SATELLITE ALERT · PLOT 4 · 06:30 BRT</small>
+              <span class="vn-len" id="msg-clip-len">Voice note · 0:11</span>
+            </div>
+            <div class="audio-row">
+              <button type="button" class="play-btn" id="play-btn" aria-label="Play voice alert">
+                <svg id="play-icon" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><polygon points="5,3 15,9 5,15"/></svg>
+              </button>
+              <div class="wave-scrub" id="wave-scrub" role="slider" tabindex="0" aria-label="Scrub voice note playback" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+              <div class="vn-side">
+                <span class="audio-time" id="audio-time">0:00 / 0:11</span>
+                <button type="button" class="speed-btn" id="speed-btn" aria-pressed="false" aria-label="Toggle playback speed">1x</button>
+              </div>
+            </div>
+            <p id="msg-native" lang="pt-BR">"Bom dia! Aqui é o AgriEasy. O satélite detectou sinais iniciais de estresse hídrico no Talhão 4. Se puder, vale irrigar hoje de manhã para proteger a lavoura."</p>
+            <div class="tr" id="msg-en">EN: "Good morning! This is AgriEasy. Our satellite detected early signs of water stress in Plot 4. If you can, irrigate this morning to protect the crop."</div>
           </div>
 
-          <div class="audio-box">
-            <button type="button" class="play-btn" id="play-btn" aria-label="Play voice alert">▶</button>
-            <div class="wave" id="wave">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-            <span class="audio-time" id="audio-time">0:00</span>
-          </div>
-          <audio id="voice-audio" preload="metadata" src="./audio/alert-pt.mp3"></audio>
-          <p style="margin:0;font-size:12.5px;color:var(--ink3)">Click play to hear the local-language farmer voice message. Delivered straight inside WhatsApp or WeChat so literacy level and GIS training are never barriers.</p>
+          <span class="sr-only" id="audio-status" aria-live="polite">Voice note ready</span>
+          <audio id="voice-audio" preload="auto" src="./audio/wa-stress-pt.mp3"></audio>
+          <p style="margin:0;font-size:13px;color:var(--ink-3)">Sent inside WhatsApp or WeChat as a short spoken message, so reading level and GIS training do not stand between the alert and the field. Sample voices are synthetic.</p>
         </div>
       </div>
 
-      <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+      <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
         <div>
           <span class="tag">Why B2B2C Works</span>
-          <h3 style="margin:10px 0 8px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;">Institutions pay for risk reduction; farmers get actionable alerts free.</h3>
-          <p style="margin:0;color:var(--ink2);font-size:14px;">Selling GIS subscriptions directly to 20-hectare farms fails on customer acquisition cost and literacy. By bundling thousands of smallholders under one bank, crop insurer, or exporter contract, every alert simultaneously protects farmer yield and reduces institutional claim and credit default risk.</p>
+          <h3 style="margin:10px 0 8px;font-size:1.2rem;">Institutions pay for risk reduction; farmers receive free voice alerts.</h3>
+          <p style="margin:0;color:var(--ink-2);font-size:14.5px;">Selling satellite software directly to 20-hectare farms fails on acquisition cost and onboarding friction. Bundling smallholders under one agricultural bank, crop insurer, or exporter contract funds continuous monitoring while protecting farmer yields.</p>
         </div>
-        <table class="audit">
+
+        <table class="audit" aria-label="Unit economics summary">
           <tr><td>Base Portfolio Wedge</td><td class="val mono">HKD 10 (~US$1.28) / ha / yr</td></tr>
           <tr><td>Farmer Cost</td><td class="val mono" style="color:var(--jade)">$0 (WhatsApp / WeChat / SMS)</td></tr>
-          <tr><td>Institutional Expansion</td><td class="val">US$50K-$300K/yr EUDR, claims &amp; carbon MRV</td></tr>
+          <tr><td>Enterprise Expansion</td><td class="val">Multi-module annual contracts (EUDR, claims, carbon MRV)</td></tr>
+          <tr><td>Alert Languages</td><td class="val">Brazilian Portuguese (pt-BR), Mandarin (zh-CN)</td></tr>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- ==================== MODULE 3: LIVE TECHNICAL PROOF BRIDGE ==================== -->
-  <section class="bridge">
-    <div>
-      <div class="kicker">03 / Live Working Satellite Pipeline (CTO Track Record)</div>
-      <h3>Inspect live Sentinel-1 radar verification built by Co-Founder &amp; CTO Rhea Lau</h3>
-      <p>While AgriEasy v1 automates our multi-sensor agricultural pipeline in Hong Kong, technical reviewers can inspect Rhea's live public Sentinel-1 InSAR radar deformation walkthrough and open processing scripts today.</p>
+  <!-- ==================== MODULE 03: LIVE SENTINEL-1 PROOF BRIDGE ==================== -->
+  <section class="bridge-section">
+    <div class="scalebar" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+      <span>03 / Public Sentinel-1 Work by Our CTO</span>
     </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <a class="btn primary" style="justify-content:center" href="https://rheality.space/demo/how-it-works.html" target="_blank" rel="noopener">Open Sentinel-1 How-It-Works ↗</a>
-      <a class="btn" style="justify-content:center" href="https://github.com/imrhealau/rheality_page" target="_blank" rel="noopener">Inspect Sentinel-1 Scripts on GitHub ↗</a>
+    <div class="bridge">
+      <div>
+        <h3>Inspect live Sentinel-1 radar verification built by Co-Founder &amp; CTO Rhea Lau</h3>
+        <p>While AgriEasy v1 automates our multi-sensor agricultural pipeline in Hong Kong, technical reviewers can inspect Rhea's live public Sentinel-1 InSAR radar walkthrough and open processing scripts today.</p>
+      </div>
+      <div class="bridge-links">
+        <a class="btn primary" href="https://rheality.space/demo/how-it-works.html" target="_blank" rel="noopener">
+          Open Sentinel-1 How-It-Works
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+        </a>
+        <a class="btn" href="https://github.com/imrhealau/rheality_page" target="_blank" rel="noopener">
+          Inspect Sentinel-1 Scripts on GitHub
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+        </a>
+      </div>
     </div>
   </section>
+
+  <footer class="site-foot">
+    <span>Sample scenes and figures · Pilot client data stays under NDA</span>
+    <span>Jade Aerospace Limited · Hong Kong</span>
+  </footer>
 </main>
 
 <script>
 (function(){
-  // Report inspector tabs
-  const tabBtns = document.querySelectorAll('.section-bar .tab-btn[data-pane]');
-  const panes = document.querySelectorAll('.tab-pane');
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.pane;
-      tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
-      panes.forEach(p => { p.hidden = p.id !== target; });
-    });
-  });
+  'use strict';
 
-  // EUDR before/after slider
-  const range = document.getElementById('eudr-range');
-  const after = document.getElementById('eudr-after');
-  const div = document.getElementById('eudr-div');
-  if (range) {
-    range.addEventListener('input', () => {
-      const v = range.value;
-      after.style.clipPath = `inset(0 0 0 ${v}%)`;
-      div.style.left = `${v}%`;
+  /* ==================== MODULE 1 TABS ==================== */
+  const tabBtns = Array.from(document.querySelectorAll('#compliance-inspector .tab-btn[data-pane]'));
+  const panes = Array.from(document.querySelectorAll('#compliance-inspector .tab-pane'));
+  function activateTab(paneId){
+    tabBtns.forEach(b => {
+      const on = b.dataset.pane === paneId;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    panes.forEach(p => { p.hidden = p.id !== paneId; });
   }
+  tabBtns.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.pane)));
 
-  // Canopy overlay toggle
-  const tog = document.getElementById('toggle-canopy');
-  const cw = document.getElementById('canopy-wrap');
-  if (tog && cw) {
-    tog.addEventListener('click', () => {
-      const hidden = cw.classList.toggle('hide-boxes');
-      tog.textContent = hidden ? 'Show Detection Overlay' : 'Hide Detection Overlay';
-    });
-  }
-
-  // Voice simulator
-  const CHANNELS = {
-    wa: {
-      title: 'AgriEasy · WhatsApp Alert',
-      sub: 'BRAZIL · PORTUGUESE VOICE + TEXT',
-      meta: 'SATELLITE ALERT · PLOT 4 · 06:30 BRT',
-      native: '"Alerta AgriEasy: Talhão 4 apresenta estresse hídrico inicial detectado por satélite. Recomenda-se irrigar hoje."',
-      en: 'EN: "AgriEasy alert: Plot 4 shows early water stress detected by satellite. Irrigate today."',
-      src: './audio/alert-pt.mp3'
+  /* ==================== TAB 1: EUDR WIPE SLIDER & PARCELS ==================== */
+  const PARCELS = {
+    'BR-BA-0412': {
+      id: 'BR-BA-0412',
+      region: 'Bahia · Terraced coffee',
+      area: '24.6 ha',
+      vertices: '8-vertex GeoJSON',
+      loss: '0.00 ha (0.0% of parcel)',
+      lossColor: 'var(--jade)',
+      hash: '9f4c2a81e7b044f2...c81a3d14',
+      sensor: 'Wide-area optical/SAR screen + 0.5 m audit check',
+      badgeText: 'Compliant · Reg (EU) 2023/1115',
+      statusText: 'Cleared for Export Desk',
+      flagged: false,
+      defaultSplit: 50,
+      pts: [[418,122],[566,146],[610,160],[578,250],[528,304],[428,314],[408,272],[416,178]],
+      labelXY: [418, 116]
     },
-    wc: {
-      title: 'AgriEasy · WeChat Alert',
-      sub: 'CHINA · MANDARIN VOICE + TEXT',
-      meta: 'SATELLITE ALERT · PLOT 4 · 06:30 CST',
-      native: '“AgriEasy卫星预警：4号地块检测到早期缺水胁迫信号，建议今天安排灌溉。”',
-      en: 'EN: "AgriEasy satellite alert: Early water stress detected on Plot 4. Irrigate today."',
-      src: './audio/alert-zh.mp3'
+    'BR-MG-0189': {
+      id: 'BR-MG-0189',
+      region: 'Minas Gerais · Shade coffee + reserve',
+      area: '41.2 ha',
+      vertices: '6-vertex GeoJSON',
+      loss: '0.00 ha (0.0% of parcel)',
+      lossColor: 'var(--jade)',
+      hash: '3a8e19c4d2057b19...e4028b71',
+      sensor: 'Wide-area optical/SAR screen + 0.5 m audit check',
+      badgeText: 'Compliant · Reg (EU) 2023/1115',
+      statusText: 'Cleared for Export Desk',
+      flagged: false,
+      defaultSplit: 28,
+      pts: [[212,212],[318,174],[334,245],[334,318],[274,344],[204,286]],
+      labelXY: [204, 168]
+    },
+    'BR-BA-0507': {
+      id: 'BR-BA-0507',
+      region: 'Bahia · Riparian strip cleared',
+      area: '18.4 ha',
+      vertices: '6-vertex GeoJSON',
+      // Cleared area = riparian forest pixels (2020) inside the parcel that the 2026 layer marks as soil: 11.9% of the polygon
+      loss: '2.20 ha forest cleared (11.9% of parcel)',
+      lossColor: 'var(--peach)',
+      hash: 'd71b50e6a94f11c8...904bc208',
+      sensor: 'SAR clearing trigger + 0.5 m optical review queued',
+      badgeText: 'Flagged · 2.2 ha cleared after 2020',
+      statusText: 'Held for Field Audit',
+      flagged: true,
+      flagShort: 'FLAGGED 2.2 HA',
+      defaultSplit: 6,
+      pts: [[88,270],[177,269],[241,343],[218,411],[111,393],[80,338]],
+      labelXY: [80, 418],
+      labelBelow: true
     }
   };
+
+  const cmp = document.getElementById('eudr-cmp');
+  const afterLayer = document.getElementById('eudr-after');
+  const divider = document.getElementById('eudr-div');
+  const eudrRange = document.getElementById('eudr-range');
+  const eudrReadout = document.getElementById('eudr-readout');
+  const eudrSvg = document.getElementById('eudr-svg');
+  const wipePresets = Array.from(document.querySelectorAll('[data-wipe]'));
+  const parcelBtns = Array.from(document.querySelectorAll('.parcel-btn[data-parcel]'));
+
+  let currentSplit = 50;
+  let activeParcel = 'BR-BA-0412';
+
+  function setWipe(pct, markInteracted){
+    const clamped = Math.max(0, Math.min(100, Math.round(pct * 10) / 10));
+    currentSplit = clamped;
+    afterLayer.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+    divider.style.left = `${clamped}%`;
+    const intVal = Math.round(clamped);
+    eudrRange.value = String(intVal);
+    eudrReadout.textContent = `${intVal}% RGB / ${100 - intVal}% AI`;
+    wipePresets.forEach(btn => {
+      btn.classList.toggle('active', Math.abs(Number(btn.dataset.wipe) - intVal) <= 1);
+    });
+    if (markInteracted) cmp.classList.add('interacted');
+  }
+
+  function updateSplitFromClientX(clientX){
+    const rect = cmp.getBoundingClientRect();
+    if (!rect.width) return;
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setWipe(pct, true);
+  }
+
+  let isDragging = false;
+  cmp.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    isDragging = true;
+    cmp.classList.add('dragging');
+    try { cmp.setPointerCapture(e.pointerId); } catch (_) {}
+    updateSplitFromClientX(e.clientX);
+    e.preventDefault();
+  });
+  cmp.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    updateSplitFromClientX(e.clientX);
+  });
+  function stopDrag(e){
+    if (!isDragging) return;
+    isDragging = false;
+    cmp.classList.remove('dragging');
+    try { if (e && e.pointerId !== undefined) cmp.releasePointerCapture(e.pointerId); } catch (_) {}
+  }
+  cmp.addEventListener('pointerup', stopDrag);
+  cmp.addEventListener('pointercancel', stopDrag);
+  window.addEventListener('pointerup', stopDrag);
+
+  eudrRange.addEventListener('input', () => setWipe(Number(eudrRange.value), true));
+  wipePresets.forEach(btn => {
+    btn.addEventListener('click', () => setWipe(Number(btn.dataset.wipe), true));
+  });
+
+  function renderEudrPolygons(){
+    const ns = 'http://www.w3.org/2000/svg';
+    eudrSvg.innerHTML = '';
+    Object.values(PARCELS).forEach(p => {
+      const isSel = p.id === activeParcel;
+      const col = p.flagged ? '#F6CDB4' : '#51BAC1';
+      const fill = isSel
+        ? (p.flagged ? 'rgba(246,205,180,0.16)' : 'rgba(81,186,193,0.12)')
+        : 'rgba(6,20,24,0.06)';
+      const poly = document.createElementNS(ns, 'polygon');
+      poly.setAttribute('points', p.pts.map(pt => pt.join(',')).join(' '));
+      poly.setAttribute('fill', fill);
+      poly.setAttribute('stroke', col);
+      poly.setAttribute('stroke-width', isSel ? '2.6' : '1.2');
+      poly.setAttribute('stroke-dasharray', isSel ? '8 5' : '4 4');
+      poly.setAttribute('opacity', isSel ? '1' : '0.45');
+      eudrSvg.appendChild(poly);
+
+      if (isSel) {
+        p.pts.forEach(([x, y]) => {
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', String(x - 3.5));
+          rect.setAttribute('y', String(y - 3.5));
+          rect.setAttribute('width', '7');
+          rect.setAttribute('height', '7');
+          rect.setAttribute('fill', col);
+          rect.setAttribute('stroke', '#061418');
+          rect.setAttribute('stroke-width', '1.2');
+          eudrSvg.appendChild(rect);
+        });
+
+        const [lx, ly] = p.labelXY;
+        // Keep the label a constant ~11px on screen: the SVG is scaled to the frame width.
+        const shownW = eudrSvg.getBoundingClientRect().width || 600;
+        const k = 800 / shownW;
+        const fs = 11 * k, padX = 7 * k, boxH = 20 * k;
+        const status = p.flagged ? p.flagShort : 'COMPLIANT';
+        const labelStr = shownW < 480 ? `${p.id} · ${status}` : `${p.id} · ${p.area} · ${status}`;
+        const bg = document.createElementNS(ns, 'rect');
+        eudrSvg.appendChild(bg);
+        const txt = document.createElementNS(ns, 'text');
+        txt.setAttribute('fill', p.flagged ? '#F6CDB4' : '#F2F5F4');
+        txt.setAttribute('font-family', 'Geist Mono, monospace');
+        txt.setAttribute('font-size', fs.toFixed(2));
+        txt.textContent = labelStr;
+        eudrSvg.appendChild(txt);
+        let tw = 0;
+        try { tw = txt.getComputedTextLength(); } catch (_) {}
+        if (!tw) tw = labelStr.length * fs * 0.6;
+        const boxW = tw + padX * 2;
+        const bx = Math.max(6, Math.min(lx, 794 - boxW));
+        // Labels sit above the polygon, or below it when the parcel is at mid-height (keeps the drag handle clear).
+        const by = p.labelBelow ? Math.min(494 - boxH, ly) : Math.max(6, ly - boxH);
+        bg.setAttribute('x', bx.toFixed(1));
+        bg.setAttribute('y', by.toFixed(1));
+        bg.setAttribute('width', boxW.toFixed(1));
+        bg.setAttribute('height', boxH.toFixed(1));
+        bg.setAttribute('fill', 'rgba(6,20,24,0.92)');
+        bg.setAttribute('stroke', col);
+        bg.setAttribute('stroke-width', (1 * k).toFixed(2));
+        txt.setAttribute('x', (bx + padX).toFixed(1));
+        txt.setAttribute('y', (by + boxH * 0.69).toFixed(1));
+      }
+    });
+  }
+
+  function selectParcel(pid, adjustSplit){
+    const p = PARCELS[pid];
+    if (!p) return;
+    activeParcel = pid;
+    parcelBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.parcel === pid ? 'true' : 'false'));
+    const badge = document.getElementById('eudr-badge');
+    badge.textContent = p.badgeText;
+    badge.className = p.flagged ? 'tag warn' : 'tag';
+
+    document.getElementById('eudr-val-id').textContent = `${p.id} · ${p.region}`;
+    const lossEl = document.getElementById('eudr-val-loss');
+    lossEl.textContent = p.loss;
+    lossEl.style.color = p.lossColor;
+    document.getElementById('eudr-val-geom').textContent = `${p.area} · ${p.vertices}`;
+    document.getElementById('eudr-val-hash').textContent = p.hash;
+    document.getElementById('eudr-val-sensor').textContent = p.sensor;
+    document.getElementById('eudr-val-status').innerHTML = `<span class="tag${p.flagged ? ' warn' : ''}">${p.statusText}</span>`;
+
+    renderEudrPolygons();
+    if (adjustSplit) setWipe(p.defaultSplit, true);
+  }
+
+  parcelBtns.forEach(btn => {
+    btn.addEventListener('click', () => selectParcel(btn.dataset.parcel, true));
+  });
+
+  document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+  selectParcel('BR-BA-0412', false);
+  setWipe(50, false);
+  // Re-fit polygon labels when the frame is resized or first shown.
+  if ('ResizeObserver' in window) {
+    let lastW = 0;
+    new ResizeObserver(entries => {
+      const w = Math.round(entries[0].contentRect.width);
+      if (w && w !== lastW) { lastW = w; renderEudrPolygons(); }
+    }).observe(cmp);
+  }
+
+  /* ==================== TAB 2: OPTICAL + SAR INSURANCE ==================== */
+  const WEEKS = [
+    { w: 1, x: 60,  sarY: 119, optY: 113, cloud: 10, optVal: '0.74 · Clear',       optBlocked: false, sarVal: '72% (+0% Δ)',  alert: false, status: 'WK 1 · NORMAL',        sub: 'Clear sky baseline',         dispatch: 'No alert required' },
+    { w: 2, x: 110, sarY: 113, optY: 107, cloud: 14, optVal: '0.76 · Clear',       optBlocked: false, sarVal: '74% (+2% Δ)',  alert: false, status: 'WK 2 · NORMAL',        sub: 'Healthy canopy vigor',       dispatch: 'No alert required' },
+    { w: 3, x: 160, sarY: 107, optY: 101, cloud: 12, optVal: '0.78 · Clear',       optBlocked: false, sarVal: '76% (+4% Δ)',  alert: false, status: 'WK 3 · NORMAL',        sub: 'Peak seasonal moisture',     dispatch: 'No alert required' },
+    { w: 4, x: 210, sarY: 110, optY: 104, cloud: 18, optVal: '0.77 · Clear',       optBlocked: false, sarVal: '75% (+3% Δ)',  alert: false, status: 'WK 4 · NORMAL',        sub: 'Optical + SAR aligned',      dispatch: 'No alert required' },
+    { w: 5, x: 260, sarY: 119, optY: 110, cloud: 24, optVal: '0.75 · Partial',     optBlocked: false, sarVal: '72% (+0% Δ)',  alert: false, status: 'WK 5 · WATCH',         sub: 'Cloud deck building',        dispatch: 'Monitoring nominal' },
+    { w: 6, x: 310, sarY: 146, optY: null,cloud: 91, optVal: 'BLOCKED · 91% CLOUD',optBlocked: true,  sarVal: '63% (-5% Δ)',  alert: false, status: 'WK 6 · OPTICAL BLIND', sub: 'SAR tracks through cloud',   dispatch: 'Watchlist active' },
+    { w: 7, x: 360, sarY: 179, optY: null,cloud: 94, optVal: 'BLOCKED · 94% CLOUD',optBlocked: true,  sarVal: '52% (-11% Δ)', alert: false, status: 'WK 7 · CLOUD BLACKOUT',sub: 'Moisture falling fast',      dispatch: 'Pre-trigger warning' },
+    { w: 8, x: 410, sarY: 212, optY: null,cloud: 92, optVal: 'BLOCKED · 92% CLOUD',optBlocked: true,  sarVal: '41% (-18% Δ)', alert: true,  status: 'WK 8 · ALERT FIRED',   sub: 'Plot 4 voice dispatch sent', dispatch: 'Automated voice alert fired for Plot 4' },
+    { w: 9, x: 460, sarY: 218, optY: 188, cloud: 34, optVal: '0.49 · Stressed',    optBlocked: false, sarVal: '39% (-19% Δ)', alert: true,  status: 'WK 9 · CONFIRMED',     sub: 'Optical confirms Wk 8 SAR',  dispatch: 'Irrigation underway on Plot 4' },
+    { w:10, x: 510, sarY: 203, optY: 194, cloud: 18, optVal: '0.47 · Recovering',  optBlocked: false, sarVal: '44% (-12% Δ)', alert: false, status: 'WK 10 · STABILIZING',  sub: 'Soil moisture rebounding',   dispatch: 'Claim exposure reduced' },
+    { w:11, x: 560, sarY: 152, optY: 152, cloud: 14, optVal: '0.61 · Recovering',  optBlocked: false, sarVal: '61% (-3% Δ)',  alert: false, status: 'WK 11 · RECOVERING',   sub: 'Canopy vigor restored',      dispatch: 'Follow-up verification logged' },
+    { w:12, x: 610, sarY: 128, optY: 131, cloud: 11, optVal: '0.68 · Normal',      optBlocked: false, sarVal: '69% (+1% Δ)',  alert: false, status: 'WK 12 · STABILIZED',   sub: 'Zero yield loss recorded',   dispatch: 'Season audit bundle closed' }
+  ];
+
+  const insNodesG = document.getElementById('ins-nodes');
+  const insXLabelsG = document.getElementById('ins-xlabels');
+  const insCursor = document.getElementById('ins-cursor');
+  const insRange = document.getElementById('ins-week-range');
+  const insJumpBtns = Array.from(document.querySelectorAll('[data-jump-week]'));
+  const toggleCloudBtn = document.getElementById('toggle-cloud');
+  const cloudMaskG = document.getElementById('cloud-mask-group');
+
+  let activeWeek = 8;
+  let cloudMaskVisible = true;
+
+  function buildInsuranceNodes(){
+    const ns = 'http://www.w3.org/2000/svg';
+    insNodesG.innerHTML = '';
+    insXLabelsG.innerHTML = '';
+
+    WEEKS.forEach(d => {
+      // X-axis label
+      const lbl = document.createElementNS(ns, 'text');
+      lbl.setAttribute('x', String(d.x));
+      lbl.setAttribute('y', '278');
+      lbl.setAttribute('data-wlabel', String(d.w));
+      lbl.textContent = `W${d.w}`;
+      insXLabelsG.appendChild(lbl);
+
+      // Clickable node group
+      const g = document.createElementNS(ns, 'g');
+      g.setAttribute('class', 'week-node');
+      g.setAttribute('role', 'button');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('data-week', String(d.w));
+      g.setAttribute('aria-label', `Inspect Week ${d.w}: ${d.status}`);
+
+      // Generous invisible hit area spanning column height
+      const hit = document.createElementNS(ns, 'rect');
+      hit.setAttribute('x', String(d.x - 22));
+      hit.setAttribute('y', '24');
+      hit.setAttribute('width', '44');
+      hit.setAttribute('height', '252');
+      hit.setAttribute('fill', 'transparent');
+      g.appendChild(hit);
+
+      // Optical point if visible
+      if (d.optY !== null) {
+        const od = document.createElementNS(ns, 'circle');
+        od.setAttribute('cx', String(d.x));
+        od.setAttribute('cy', String(d.optY));
+        od.setAttribute('r', '3.5');
+        od.setAttribute('fill', '#9EB9BC');
+        od.setAttribute('stroke', '#061418');
+        od.setAttribute('stroke-width', '1');
+        g.appendChild(od);
+      }
+
+      // SAR point
+      const sd = document.createElementNS(ns, 'circle');
+      sd.setAttribute('class', 'dot');
+      sd.setAttribute('cx', String(d.x));
+      sd.setAttribute('cy', String(d.sarY));
+      sd.setAttribute('r', d.alert ? '6' : '4.5');
+      sd.setAttribute('fill', d.alert ? '#F6CDB4' : '#51BAC1');
+      sd.setAttribute('stroke', '#061418');
+      sd.setAttribute('stroke-width', '1.8');
+      g.appendChild(sd);
+
+      g.addEventListener('click', () => setInsuranceWeek(d.w));
+      g.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setInsuranceWeek(d.w);
+        }
+      });
+      insNodesG.appendChild(g);
+    });
+  }
+
+  function setInsuranceWeek(w){
+    const d = WEEKS[Math.max(0, Math.min(WEEKS.length - 1, w - 1))];
+    activeWeek = d.w;
+    insRange.value = String(d.w);
+    document.getElementById('ins-week-num').textContent = String(d.w);
+    insCursor.setAttribute('x1', String(d.x));
+    insCursor.setAttribute('x2', String(d.x));
+    insCursor.setAttribute('stroke', (d.alert || d.optBlocked) ? '#F6CDB4' : '#51BAC1');
+
+    // Highlight active node & x-label
+    insNodesG.querySelectorAll('.week-node').forEach(node => {
+      const nw = Number(node.dataset.week);
+      const dot = node.querySelector('circle.dot');
+      const wd = WEEKS[nw - 1];
+      if (nw === d.w) {
+        dot.setAttribute('r', '7.5');
+        dot.setAttribute('stroke', '#F2F5F4');
+        dot.setAttribute('stroke-width', '2.2');
+      } else {
+        dot.setAttribute('r', wd.alert ? '5.5' : '4');
+        dot.setAttribute('stroke', '#061418');
+        dot.setAttribute('stroke-width', '1.6');
+      }
+    });
+    insXLabelsG.querySelectorAll('text').forEach(t => {
+      const isAct = Number(t.dataset.wlabel) === d.w;
+      t.setAttribute('fill', isAct ? (d.alert || d.optBlocked ? '#F6CDB4' : '#51BAC1') : '#7F9A98');
+      t.setAttribute('font-weight', isAct ? '700' : '400');
+    });
+
+    // Update live telemetry cells
+    const optEl = document.getElementById('telem-opt');
+    optEl.textContent = d.optVal;
+    optEl.className = d.optBlocked ? 'peach' : 'jade';
+    document.getElementById('telem-opt-sub').textContent = d.optBlocked
+      ? `Cloud cover ${d.cloud}% blocks optical pass`
+      : `Cloud cover ${d.cloud}% · Optical valid`;
+
+    const sarEl = document.getElementById('telem-sar');
+    sarEl.textContent = d.sarVal;
+    sarEl.className = d.alert ? 'peach' : 'jade';
+    document.getElementById('telem-sar-sub').textContent = d.alert
+      ? 'Crossed 45% early stress threshold'
+      : 'All-weather C-band radar pass';
+
+    const stEl = document.getElementById('telem-status');
+    stEl.textContent = d.status;
+    stEl.className = (d.alert || d.optBlocked) ? 'peach' : 'jade';
+    document.getElementById('telem-status-sub').textContent = d.sub;
+
+    // Update header badge & side table
+    const cBadge = document.getElementById('ins-chart-badge');
+    cBadge.textContent = d.status;
+    cBadge.className = (d.alert || d.optBlocked) ? 'tag warn' : 'tag';
+
+    const sTag = document.getElementById('ins-side-tag');
+    sTag.textContent = d.alert ? 'Action Triggered · Plot 4' : (d.optBlocked ? 'Cloud Blackout · SAR Active' : `Week ${d.w} · Nominal`);
+    sTag.className = (d.alert || d.optBlocked) ? 'tag warn' : 'tag';
+
+    document.getElementById('ins-cap-right').textContent = `Week ${d.w} Active Telemetry`;
+    document.getElementById('ins-tbl-week').textContent = `Week ${d.w} · Cloud cover ${d.cloud}%`;
+    const tblOpt = document.getElementById('ins-tbl-opt');
+    tblOpt.textContent = d.optVal;
+    tblOpt.style.color = d.optBlocked ? 'var(--peach)' : 'var(--jade)';
+    const tblSar = document.getElementById('ins-tbl-sar');
+    tblSar.textContent = `${d.sarVal}`;
+    tblSar.style.color = d.alert ? 'var(--peach)' : 'var(--jade)';
+    document.getElementById('ins-tbl-dispatch').textContent = d.dispatch;
+
+    insJumpBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.jumpWeek) === d.w));
+  }
+
+  buildInsuranceNodes();
+  setInsuranceWeek(8);
+
+  insRange.addEventListener('input', () => setInsuranceWeek(Number(insRange.value)));
+  insJumpBtns.forEach(btn => btn.addEventListener('click', () => setInsuranceWeek(Number(btn.dataset.jumpWeek))));
+
+  toggleCloudBtn.addEventListener('click', () => {
+    cloudMaskVisible = !cloudMaskVisible;
+    cloudMaskG.classList.toggle('hidden-mask', !cloudMaskVisible);
+    toggleCloudBtn.setAttribute('aria-pressed', cloudMaskVisible ? 'true' : 'false');
+    toggleCloudBtn.textContent = cloudMaskVisible ? 'Hide Cloud Cover Mask' : 'Show Cloud Cover Mask';
+  });
+
+  document.getElementById('btn-jump-voice').addEventListener('click', () => {
+    selectScenario('stress');
+    const sim = document.getElementById('voice-simulator');
+    sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const pf = document.getElementById('phone-frame');
+    pf.classList.add('highlight-pulse');
+    setTimeout(() => pf.classList.remove('highlight-pulse'), 1800);
+  });
+
+  /* ==================== TAB 3: CARBON MRV TREE COUNT ==================== */
+  // Real pixel-aligned tree crown centers detected on demo/img/mrv-2026.jpg (800x500 viewBox)
+  const MRV_CROWNS = [
+    {cx:625.0,cy:212.5,r:21.0,year:2022},{cx:100.0,cy:212.5,r:21.0,year:2022},{cx:95.8,cy:287.5,r:21.0,year:2022},
+    {cx:108.3,cy:254.2,r:21.0,year:2022},{cx:408.3,cy:354.2,r:21.0,year:2022},{cx:666.7,cy:375.0,r:20.9,year:2022},
+    {cx:425.0,cy:254.2,r:20.6,year:2022},{cx:225.0,cy:220.8,r:20.4,year:2022},{cx:650.0,cy:416.7,r:20.3,year:2022},
+    {cx:445.8,cy:108.3,r:20.3,year:2022},{cx:666.7,cy:254.2,r:20.2,year:2022},{cx:358.3,cy:295.8,r:20.2,year:2022},
+    {cx:312.5,cy:345.8,r:19.9,year:2022},{cx:270.8,cy:312.5,r:19.9,year:2022},{cx:366.7,cy:237.5,r:19.8,year:2022},
+    {cx:679.2,cy:308.3,r:19.6,year:2022},{cx:662.5,cy:108.3,r:19.5,year:2022},{cx:179.2,cy:141.7,r:19.5,year:2022},
+    {cx:591.7,cy:287.5,r:19.1,year:2022},{cx:479.2,cy:420.8,r:19.1,year:2022},
+    {cx:354.2,cy:333.3,r:19.1,year:2024},{cx:295.8,cy:137.5,r:19.1,year:2024},{cx:500.0,cy:216.7,r:18.8,year:2024},
+    {cx:391.7,cy:408.3,r:18.8,year:2024},{cx:416.7,cy:129.2,r:18.5,year:2024},{cx:133.3,cy:229.2,r:18.5,year:2024},
+    {cx:204.2,cy:87.5,r:18.4,year:2024},{cx:400.0,cy:91.7,r:18.1,year:2024},{cx:400.0,cy:225.0,r:17.9,year:2024},
+    {cx:366.7,cy:112.5,r:17.8,year:2024},{cx:500.0,cy:316.7,r:17.7,year:2024},{cx:204.2,cy:316.7,r:17.7,year:2024},
+    {cx:558.3,cy:120.8,r:17.5,year:2024},{cx:254.2,cy:104.2,r:17.4,year:2024},
+    {cx:237.5,cy:408.3,r:17.4,year:2026},{cx:266.7,cy:204.2,r:17.3,year:2026},{cx:562.5,cy:237.5,r:17.0,year:2026},
+    {cx:462.5,cy:383.3,r:16.8,year:2026},{cx:462.5,cy:329.2,r:16.7,year:2026},{cx:583.3,cy:329.2,r:16.6,year:2026},
+    {cx:554.2,cy:412.5,r:16.4,year:2026},{cx:287.5,cy:79.2,r:16.4,year:2026},{cx:516.7,cy:275.0,r:15.9,year:2026},
+    {cx:533.3,cy:162.5,r:15.7,year:2026},{cx:587.5,cy:162.5,r:15.6,year:2026},{cx:691.7,cy:200.0,r:15.3,year:2026},
+    {cx:558.3,cy:187.5,r:15.2,year:2026},{cx:608.3,cy:125.0,r:14.5,year:2026}
+  ];
+
+  const MRV_EPOCHS = {
+    2022: {
+      img: './img/mrv-2022.jpg',
+      badge: '2022 Baseline Survey',
+      sceneBadge: '2022 BASELINE · 20 MATURE CROWNS',
+      capRight: '2022 Baseline Stand Count',
+      epochLabel: '2022 Baseline (initial survey)',
+      stemsShort: '11,940',
+      stemsFull: '11,940 stems (baseline stand)',
+      coverShort: '58.2%',
+      coverFull: '58.2% (baseline reference)',
+      co2Short: '3,120 tCO2e',
+      co2Full: '3,120 tCO2e (baseline stock)',
+      crownsFull: '20 mature crowns in sample plot'
+    },
+    2024: {
+      img: './img/mrv-2024.jpg',
+      badge: '2024 Mid-Term Audit',
+      sceneBadge: '2024 MID-TERM · 34 CROWNS (+14 NEW)',
+      capRight: '2024 Mid-Term Canopy Count',
+      epochLabel: '2024 Mid-Term (24-month check)',
+      stemsShort: '13,410',
+      stemsFull: '13,410 stems (+1,470 recruited)',
+      coverShort: '69.6%',
+      coverFull: '69.6% (+11.4% vs. 2022)',
+      co2Short: '4,280 tCO2e',
+      co2Full: '4,280 tCO2e (+1,160 tCO2e)',
+      crownsFull: '34 crowns detected (+14 recruited)'
+    },
+    2026: {
+      img: './img/mrv-2026.jpg',
+      badge: 'MRV Audit Ready · 2026',
+      sceneBadge: '2026 VERIFIED · 48 SAMPLE CROWNS',
+      capRight: '2026 Verified Canopy Count',
+      epochLabel: '2026 Verified (48-month check)',
+      stemsShort: '14,820',
+      stemsFull: '14,820 stems (sample cluster)',
+      coverShort: '77.6%',
+      coverFull: '77.6% (+19.4% vs. 2022)',
+      co2Short: '5,640 tCO2e',
+      co2Full: '5,640 tCO2e (+2,520 tCO2e)',
+      crownsFull: '48 verified crowns (+28 since 2022)'
+    }
+  };
+
+  const mrvImg = document.getElementById('mrv-img');
+  const mrvSvg = document.getElementById('mrv-svg');
+  const mrvRange = document.getElementById('mrv-year-range');
+  const mrvBtns = Array.from(document.querySelectorAll('[data-mrv-year]'));
+  const canopyWrap = document.getElementById('canopy-wrap');
+  const toggleCanopyBtn = document.getElementById('toggle-canopy');
+
+  function setMrvYear(yr){
+    const y = MRV_EPOCHS[yr] ? Number(yr) : 2026;
+    const d = MRV_EPOCHS[y];
+    mrvImg.src = d.img;
+    mrvRange.value = String(y);
+    mrvBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.mrvYear) === y));
+
+    document.getElementById('mrv-badge').textContent = d.badge;
+    document.getElementById('mrv-scene-badge').textContent = d.sceneBadge;
+    document.getElementById('mrv-cap-right').textContent = d.capRight;
+    document.getElementById('mrv-stat-cover').textContent = d.coverShort;
+    document.getElementById('mrv-stat-stems').textContent = d.stemsShort;
+    document.getElementById('mrv-stat-co2').textContent = d.co2Short;
+
+    document.getElementById('mrv-tbl-epoch').textContent = d.epochLabel;
+    document.getElementById('mrv-tbl-stems').textContent = d.stemsFull;
+    document.getElementById('mrv-tbl-cover').textContent = d.coverFull;
+    document.getElementById('mrv-tbl-co2').textContent = d.co2Full;
+    document.getElementById('mrv-tbl-crowns').textContent = d.crownsFull;
+
+    // Render SVG crown detections aligned to real canopy clusters
+    const ns = 'http://www.w3.org/2000/svg';
+    mrvSvg.innerHTML = '';
+
+    // Sample stand perimeter box
+    const box = document.createElementNS(ns, 'rect');
+    box.setAttribute('x', '62');
+    box.setAttribute('y', '52');
+    box.setAttribute('width', '666');
+    box.setAttribute('height', '406');
+    box.setAttribute('fill', 'rgba(81,186,193,0.05)');
+    box.setAttribute('stroke', '#51BAC1');
+    box.setAttribute('stroke-width', '1.6');
+    box.setAttribute('stroke-dasharray', '6 4');
+    mrvSvg.appendChild(box);
+
+    MRV_CROWNS.forEach(c => {
+      if (c.year > y) return;
+      const isNew = c.year === y && y > 2022;
+      const circ = document.createElementNS(ns, 'circle');
+      circ.setAttribute('cx', String(c.cx));
+      circ.setAttribute('cy', String(c.cy));
+      circ.setAttribute('r', String(c.r));
+      circ.setAttribute('fill', isNew ? 'rgba(242,245,244,0.14)' : 'rgba(81,186,193,0.14)');
+      circ.setAttribute('stroke', isNew ? '#F2F5F4' : '#6AD5DC');
+      circ.setAttribute('stroke-width', isNew ? '2.4' : '2.1');
+      if (isNew) circ.setAttribute('stroke-dasharray', '5 2.5');
+      mrvSvg.appendChild(circ);
+
+      // Tiny stem centroid tick
+      const dot = document.createElementNS(ns, 'rect');
+      dot.setAttribute('x', String(c.cx - 2));
+      dot.setAttribute('y', String(c.cy - 2));
+      dot.setAttribute('width', '4');
+      dot.setAttribute('height', '4');
+      dot.setAttribute('fill', isNew ? '#F2F5F4' : '#6AD5DC');
+      mrvSvg.appendChild(dot);
+    });
+  }
+
+  mrvRange.addEventListener('input', () => setMrvYear(Number(mrvRange.value)));
+  mrvBtns.forEach(btn => btn.addEventListener('click', () => setMrvYear(Number(btn.dataset.mrvYear))));
+  toggleCanopyBtn.addEventListener('click', () => {
+    const isHidden = canopyWrap.classList.toggle('hide-boxes');
+    toggleCanopyBtn.setAttribute('aria-pressed', isHidden ? 'false' : 'true');
+    toggleCanopyBtn.textContent = isHidden ? 'Show Detection Overlay' : 'Hide Detection Overlay';
+  });
+  setMrvYear(2026);
+
+  /* ==================== MODULE 2: FARMER VOICE ALERT SIMULATOR ==================== */
+  const CLIPS = {
+    'wa-stress': {
+      title: 'AgriEasy · WhatsApp Voice Alert',
+      sub: 'BRAZIL · PORTUGUESE VOICE NOTE + TEXT',
+      meta: 'SATELLITE ALERT · PLOT 4 · 06:30 BRT',
+      file: 'wa-stress-pt.mp3',
+      src: './audio/wa-stress-pt.mp3',
+      duration: 10.96,
+      lang: 'pt-BR',
+      native: '"Bom dia! Aqui é o AgriEasy. O satélite detectou sinais iniciais de estresse hídrico no Talhão 4. Se puder, vale irrigar hoje de manhã para proteger a lavoura."',
+      en: 'EN: "Good morning! This is AgriEasy. Our satellite detected early signs of water stress in Plot 4. If you can, irrigate this morning to protect the crop."',
+      bars: [100,82,53,59,75,93,86,47,16,41,84,73,63,57,94,86,71,77,70,59,71,69,92,69,29,15,51,76,79,50,92,95,85,71,67,69,88,94,57,25]
+    },
+    'wa-rain': {
+      title: 'AgriEasy · WhatsApp Voice Alert',
+      sub: 'BRAZIL · PORTUGUESE VOICE NOTE + TEXT',
+      meta: 'RADAR WEATHER ALERT · PLOT 9 · 05:45 BRT',
+      file: 'wa-rain-pt.mp3',
+      src: './audio/wa-rain-pt.mp3',
+      duration: 11.60,
+      lang: 'pt-BR',
+      native: '"Aviso do AgriEasy: radar indica chuva forte chegando no Talhão 9 nas próximas 48 horas. Recomendamos antecipar a colheita nas áreas mais baixas e checar a drenagem."',
+      en: 'EN: "AgriEasy alert: radar shows heavy rain arriving over Plot 9 in the next 48 hours. We recommend harvesting low-lying areas early and checking drainage."',
+      bars: [75,74,95,79,43,13,83,100,67,60,84,63,70,72,83,93,65,62,53,87,72,73,33,15,58,83,85,67,80,70,77,81,76,79,50,45,80,86,61,28]
+    },
+    'wc-stress': {
+      title: 'AgriEasy · WeChat Voice Alert',
+      sub: 'CHINA · MANDARIN VOICE NOTE + TEXT',
+      meta: 'SATELLITE ALERT · PLOT 4 · 06:30 CST',
+      file: 'wc-stress-zh.mp3',
+      src: './audio/wc-stress-zh.mp3',
+      duration: 10.88,
+      lang: 'zh-CN',
+      native: '“早上好，这里是AgriEasy农情提醒。卫星监测到4号地块出现早期缺水信号，建议您今天安排灌溉，避免影响长势。”',
+      en: 'EN: "Good morning, this is AgriEasy crop advisory. Satellites detected early water-stress signals in Plot 4. Please schedule irrigation today to protect crop growth."',
+      bars: [84,90,39,71,77,87,66,71,70,69,65,45,12,58,77,77,94,66,73,66,50,65,51,63,50,64,31,14,100,92,72,64,84,72,17,84,59,58,57,19]
+    },
+    'wc-rain': {
+      title: 'AgriEasy · WeChat Voice Alert',
+      sub: 'CHINA · MANDARIN VOICE NOTE + TEXT',
+      meta: 'RADAR WEATHER ALERT · PLOT 9 · 05:45 CST',
+      file: 'wc-rain-zh.mp3',
+      src: './audio/wc-rain-zh.mp3',
+      duration: 11.28,
+      lang: 'zh-CN',
+      native: '“AgriEasy气象提醒：雷达预测未来48小时9号地块有强降雨，请提前检查田间排水，并尽量抢收成熟作物。”',
+      en: 'EN: "AgriEasy weather alert: radar forecasts heavy rainfall over Plot 9 within 48 hours. Please inspect field drainage ahead of time and harvest mature crops early."',
+      bars: [87,100,68,21,74,71,62,30,12,87,75,87,84,62,68,51,44,63,89,75,67,49,77,32,17,85,62,68,59,58,80,33,84,88,50,62,55,66,51,12]
+    }
+  };
+
+  const ICON_PLAY = '<polygon points="5,3 15,9 5,15"/>';
+  const ICON_PAUSE = '<rect x="4" y="3" width="3.5" height="12"/><rect x="10.5" y="3" width="3.5" height="12"/>';
+  const ICON_REPLAY = '<path d="M14 9a5 5 0 1 1-1.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><polygon points="13.5,2.5 14.5,6.8 10.2,5.8"/>';
+
   const audio = document.getElementById('voice-audio');
   const playBtn = document.getElementById('play-btn');
-  const wave = document.getElementById('wave');
+  const playIcon = document.getElementById('play-icon');
+  const waveScrub = document.getElementById('wave-scrub');
   const timeEl = document.getElementById('audio-time');
-  const btnWa = document.getElementById('btn-wa');
-  const btnWc = document.getElementById('btn-wc');
+  const statusEl = document.getElementById('audio-status');
+  const speedBtn = document.getElementById('speed-btn');
+  const chBtns = Array.from(document.querySelectorAll('[data-channel]'));
+  const scBtns = Array.from(document.querySelectorAll('[data-scenario]'));
 
-  function fmt(sec){
-    if (!isFinite(sec)) return '0:00';
-    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  let activeChannel = 'wa';
+  let activeScenario = 'stress';
+  let loadedClipKey = '';
+  let playbackRate = 1.0;
+  let rafId = null;
+  let endedFlag = false;
+  let switching = false;
+
+  function currentClip(){ return CLIPS[`${activeChannel}-${activeScenario}`]; }
+
+  function fmtSec(sec){
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    const rounded = Math.round(sec);
+    const m = Math.floor(rounded / 60);
+    const s = rounded % 60;
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   }
-  function setChannel(key){
-    const c = CHANNELS[key];
-    audio.pause();
-    playBtn.textContent = '▶';
-    wave.classList.remove('playing');
+
+  function getDuration(){
+    return (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : currentClip().duration;
+  }
+
+  function buildWaveform(bars){
+    waveScrub.innerHTML = '';
+    bars.forEach(h => {
+      const bar = document.createElement('i');
+      bar.style.height = `${h}%`;
+      waveScrub.appendChild(bar);
+    });
+  }
+
+  function updateWaveProgress(){
+    const dur = getDuration();
+    const cur = isFinite(audio.currentTime) ? audio.currentTime : 0;
+    const pct = dur > 0 ? Math.max(0, Math.min(1, cur / dur)) : 0;
+    const bars = waveScrub.children;
+    const activeCount = Math.round(pct * bars.length);
+    for (let i = 0; i < bars.length; i++) {
+      bars[i].classList.toggle('played', i < activeCount);
+      bars[i].classList.toggle('head', !audio.paused && i === activeCount && activeCount < bars.length);
+    }
+    waveScrub.setAttribute('aria-valuenow', String(Math.round(pct * 100)));
+    timeEl.textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`;
+  }
+
+  function tickWave(){
+    updateWaveProgress();
+    if (!audio.paused && !audio.ended) {
+      rafId = requestAnimationFrame(tickWave);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function loadCurrentClip(force){
+    const key = `${activeChannel}-${activeScenario}`;
+    if (!force && key === loadedClipKey) return;
+    loadedClipKey = key;
+    const c = currentClip();
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    // Pausing fires an async 'pause' event; flag it so it does not overwrite the fresh clip state.
+    if (!audio.paused) { switching = true; audio.pause(); }
+    endedFlag = false;
+    playIcon.innerHTML = ICON_PLAY;
+    playBtn.setAttribute('aria-label', 'Play voice alert');
+
     document.getElementById('ch-title').textContent = c.title;
     document.getElementById('ch-sub').textContent = c.sub;
     document.getElementById('msg-meta').textContent = c.meta;
-    document.getElementById('msg-native').textContent = c.native;
+    document.getElementById('msg-clip-len').textContent = `Voice note · ${fmtSec(c.duration)}`;
+    const nativeEl = document.getElementById('msg-native');
+    nativeEl.textContent = c.native;
+    nativeEl.setAttribute('lang', c.lang);
     document.getElementById('msg-en').textContent = c.en;
+
+    buildWaveform(c.bars);
     audio.src = c.src;
+    audio.playbackRate = playbackRate;
     audio.load();
-    timeEl.textContent = '0:00';
-    btnWa.setAttribute('aria-selected', key === 'wa' ? 'true' : 'false');
-    btnWc.setAttribute('aria-selected', key === 'wc' ? 'true' : 'false');
+
+    timeEl.textContent = `0:00 / ${fmtSec(c.duration)}`;
+    statusEl.textContent = 'Voice note ready';
+    waveScrub.setAttribute('aria-valuenow', '0');
+
+    chBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.channel === activeChannel ? 'true' : 'false'));
+    scBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.scenario === activeScenario ? 'true' : 'false'));
   }
-  btnWa.addEventListener('click', () => setChannel('wa'));
-  btnWc.addEventListener('click', () => setChannel('wc'));
+
+  function selectChannel(ch){
+    if (ch === activeChannel && loadedClipKey) return;
+    activeChannel = ch;
+    loadCurrentClip(false);
+  }
+  function selectScenario(sc){
+    if (sc === activeScenario && loadedClipKey) return;
+    activeScenario = sc;
+    loadCurrentClip(false);
+  }
+
+  chBtns.forEach(btn => btn.addEventListener('click', () => selectChannel(btn.dataset.channel)));
+  scBtns.forEach(btn => btn.addEventListener('click', () => selectScenario(btn.dataset.scenario)));
 
   playBtn.addEventListener('click', () => {
+    if (endedFlag || audio.ended) {
+      audio.currentTime = 0;
+      endedFlag = false;
+    }
     if (audio.paused) {
+      audio.playbackRate = playbackRate;
       audio.play().catch(() => {});
     } else {
       audio.pause();
     }
   });
-  audio.addEventListener('play', () => { playBtn.textContent = '❚❚'; wave.classList.add('playing'); });
-  audio.addEventListener('pause', () => { playBtn.textContent = '▶'; wave.classList.remove('playing'); });
-  audio.addEventListener('ended', () => { playBtn.textContent = '▶'; wave.classList.remove('playing'); });
-  audio.addEventListener('loadedmetadata', () => { timeEl.textContent = fmt(audio.duration); });
-  audio.addEventListener('timeupdate', () => { timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; });
+
+  audio.addEventListener('play', () => {
+    endedFlag = false;
+    playIcon.innerHTML = ICON_PAUSE;
+    playBtn.setAttribute('aria-label', 'Pause voice alert');
+    statusEl.textContent = `Playing at ${playbackRate}x`;
+    if (!rafId) rafId = requestAnimationFrame(tickWave);
+  });
+
+  audio.addEventListener('pause', () => {
+    if (switching) { switching = false; return; }
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (!audio.ended) {
+      playIcon.innerHTML = ICON_PLAY;
+      playBtn.setAttribute('aria-label', 'Resume voice alert');
+      statusEl.textContent = 'Paused';
+      updateWaveProgress();
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    endedFlag = true;
+    playIcon.innerHTML = ICON_REPLAY;
+    playBtn.setAttribute('aria-label', 'Replay voice alert');
+    statusEl.textContent = 'Finished. Press play to replay';
+    updateWaveProgress();
+  });
+
+  audio.addEventListener('loadedmetadata', () => updateWaveProgress());
+  // load() can drop the queued 'pause' event; clear the guard once the new clip starts loading.
+  audio.addEventListener('loadstart', () => { switching = false; });
+  audio.addEventListener('timeupdate', () => updateWaveProgress());
+
+  // Clickable & draggable waveform scrubber
+  function seekFromPointer(clientX){
+    const rect = waveScrub.getBoundingClientRect();
+    if (!rect.width) return;
+    const frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const dur = getDuration();
+    if (dur > 0) {
+      try { audio.currentTime = frac * dur; } catch (_) {}
+      endedFlag = false;
+      updateWaveProgress();
+    }
+  }
+  let scrubbing = false;
+  waveScrub.addEventListener('pointerdown', e => {
+    scrubbing = true;
+    try { waveScrub.setPointerCapture(e.pointerId); } catch (_) {}
+    seekFromPointer(e.clientX);
+    e.preventDefault();
+  });
+  waveScrub.addEventListener('pointermove', e => {
+    if (scrubbing) seekFromPointer(e.clientX);
+  });
+  function stopScrub(e){
+    if (!scrubbing) return;
+    scrubbing = false;
+    try { if (e && e.pointerId !== undefined) waveScrub.releasePointerCapture(e.pointerId); } catch (_) {}
+  }
+  waveScrub.addEventListener('pointerup', stopScrub);
+  waveScrub.addEventListener('pointercancel', stopScrub);
+  waveScrub.addEventListener('keydown', e => {
+    const dur = getDuration();
+    if (e.key === 'ArrowRight') { audio.currentTime = Math.min(dur, audio.currentTime + 1); updateWaveProgress(); }
+    if (e.key === 'ArrowLeft')  { audio.currentTime = Math.max(0, audio.currentTime - 1); updateWaveProgress(); }
+  });
+
+  // Playback speed toggle (1x / 1.25x)
+  speedBtn.addEventListener('click', () => {
+    playbackRate = playbackRate === 1.0 ? 1.25 : 1.0;
+    audio.playbackRate = playbackRate;
+    speedBtn.textContent = `${playbackRate}x`;
+    speedBtn.setAttribute('aria-pressed', playbackRate > 1.0 ? 'true' : 'false');
+    if (!audio.paused) statusEl.textContent = `Playing at ${playbackRate}x`;
+  });
+
+  loadCurrentClip(true);
 })();
 </script>
 </body>

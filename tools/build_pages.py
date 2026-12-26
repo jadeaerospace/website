@@ -2,49 +2,55 @@ import sys, html
 root = sys.argv[1]
 
 ARROW = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
-DOWN = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M3 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
 TARGET = '''<svg class="target" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#51BAC1" stroke-width="1"><rect x="8" y="8" width="48" height="48"/><rect x="20" y="20" width="24" height="24"/><path d="M32 2v14M32 48v14M2 32h14M48 32h14"/></g><rect x="28" y="28" width="8" height="8" fill="#F6CDB4"/></svg>'''
 
 T = {
 'en': dict(
   lang='en', p='', other='zh/', otherlabel='中文', otherhreflang='zh-Hans',
   title='Jade Aerospace | Satellites, ground stations and AI for Earth observation',
-  desc='Jade Aerospace is a Hong Kong company building a full Earth observation chain: a 216-satellite constellation, licensed ground stations in Brazil, a calibration field and AI analysis.',
-  ogdesc='A 216-satellite constellation, licensed ground stations in Brazil and AI analysis, built from Hong Kong.',
+  desc='Jade Aerospace (Hong Kong) has delivered 10 satellite analysis pilots on partner constellations and is building that work into AgriEasy, a GeoAI platform. Sister company Alya Space holds six licensed ground station sites in Brazil and a 216-satellite ITU filing.',
+  ogdesc='10 satellite analysis pilots delivered from Hong Kong on partner constellations, now being automated into AgriEasy. Sister company Alya Space holds 6 licensed Brazilian ground station sites and a 216-satellite ITU filing.',
   ogtitle='Jade Aerospace · From orbit to the field.', ogurl='https://jadeaerospace.com/',
   skip='Skip to content', themeLabel='Switch light / dark',
-  nav=[('orbit','Constellation'),('ground','Ground stations'),('field','AgriEasy'),('proof','Work'),('team','Team')],
+  nav=[('#orbit','Constellation'),('#ground','Ground stations'),('#field','AgriEasy'),('demo/','Demo'),('#proof','Work'),('#team','Team')],
   contact='Contact',
   rail=[('orbit','Orbit'),('ground','Ground'),('calibration','Calibration'),('field','Field'),('proof','Proof'),('timeline','Timeline'),('team','Team'),('contact','Contact')],
   railLabel='Sections',
-  sceneL='Jade Aerospace · Earth observation', sceneR='Optical scene · irrigated farmland',
+  sceneL='Jade Aerospace · Hong Kong', sceneR='Optical scene · irrigated farmland',
   h1='From orbit<br>to the field.',
-  lede='Jade Aerospace is building the whole Earth observation chain: a 216-satellite constellation, licensed ground stations in Brazil, a calibration field, and AI that turns images into answers for farms, forests and mines.',
-  cta1='Contact us', cta2='See the chain',
-  collar=[('216','satellites in the constellation design',''),('24','orbital planes',''),('6','licensed ground station sites in Brazil',''),('2028','first launch target','plan')],
+  lede='Jade Aerospace (Hong Kong) has delivered 10 satellite analysis pilots for farms, forests and mines on partner constellations, and is now automating that work into AgriEasy. Sister company Alya Space holds the 216-satellite ITU filing and six licensed S/X-band ground station sites in Brazil. First launch is targeted for 2028.',
+  cta_demo='Explore AgriEasy demo', cta_contact='Contact us',
+  collar=[('10','pilots delivered on partner constellations',''),('6','licensed Brazilian S/X ground sites (Alya Space)',''),('216','satellites in ITU-filed design (Alya Space)',''),('2028','first satellite launch target','plan')],
   orbit_h='A constellation of optical and radar satellites',
-  orbit_p='Optical satellites show field detail and crop health. Radar satellites image at night and through cloud, so the rainy season stops being a blind spot. The design and the paperwork are done; the build comes next.',
+  orbit_p='Optical satellites show field detail and crop health. Radar satellites image at night and through cloud, so the rainy season stops being a blind spot. Sister entities Alya Space (Brazil) and Alya Nanosatellites (Paris) hold the 216-satellite design and ITU filing. Until launch, Jade Aerospace works with data from partner constellations.',
   orbit_cap=('Illustration','Constellation concept'),
   spec=[('Constellation','<span class="num">216</span> satellites in <span class="num">24</span> orbital planes',''),
         ('Each plane','<span class="num">7</span> optical + <span class="num">2</span> SAR radar satellites',''),
         ('Optical','<span class="num">0.5 m</span> panchromatic + near-infrared',''),
         ('Radar','Through cloud, day and night',''),
         ('Deployment','Two phases, Alya-1 and Alya-2, <span class="num">108</span> satellites each',''),
-        ('ITU filing','Network ALYASPC, through Brazil’s ANATEL','Filed'),
-        ('Frequency licence','ANATEL','Granted'),
+        ('ITU filing','Network ALYASPC, filed by Alya Space via ANATEL','Filed'),
+        ('Frequency licence','ANATEL (held by Alya Space Brasil)','Granted'),
         ('First launch','<span class="num">2028</span>','Target')],
   ground_h='A landing point in South America',
-  ground_p='Six licensed ground station sites across Brazil. The first, in Tucano, Bahia, has its master plan and building design done, and the Bahia state government supports a control centre in the state technology park.',
+  ground_p='Sister entity Alya Space holds six licensed S/X-band ground station sites across Brazil. The first, in Tucano, Bahia, has its master plan and building design done, and the Bahia state government supports a control centre in the state technology park.',
   ground_cap=('Design render','Tucano ground station, Bahia'),
-  bands=[('S band','Telemetry, tracking and command'),('X band','Image and payload downlink'),('6 sites','Licensed across Brazil'),('Tucano, Bahia','Master plan and building design complete')],
+  bands=[('S band','Telemetry, tracking and command'),('X band','Image and payload downlink'),('6 sites','Licensed to Alya Space across Brazil'),('Tucano, Bahia','Master plan and building design complete')],
   strip=[('gs-front.jpg','Design render','Station building'),('gs-control.jpg','Design render','Control room'),('orbit-salvador.jpg','From orbit','Coastal city')],
   calib_h='A calibration field under clear skies',
   calib_p=['The calibration field sits at the Tucano site in Brazil’s semi-arid northeast, where there are few clouds all year and many usable satellite passes.',
            'Reflectance targets on the ground calibrate optical sensors; corner reflectors calibrate radar. The field serves our own satellites and can offer calibration to other operators.'],
   field_h='From image to answer',
-  field_p='AgriEasy, built in Hong Kong, combines satellite images and weather data, runs them through AI, and sends small farmers crop alerts. Farmers use it free. Banks, insurers and exporters pay per hectare.',
+  field_p='Jade Aerospace is building AgriEasy in Hong Kong on data from partner optical and radar constellations, so it does not have to wait for our own launch. GeoAI models turn satellite imagery and weather data into audit-ready compliance reports for banks, insurers and exporters (priced per hectare) and free voice or text alerts for smallholders.',
   channels=[('WeChat','China'),('WhatsApp','Brazil'),('SMS','anywhere')],
-  globe_alt='AgriEasy: from space to your farm. Satellite data feeds AI alerts on soil, water, climate, production and credit.',
+  # AgriEasy architecture schematic (left of the field section)
+  arch_head=('AgriEasy GeoAI','Hong Kong · Partner feeds'),
+  arch_steps=[('01','Partner satellite &amp; weather feeds','Wide-area optical, cloud-penetrating SAR radar and 0.5 m tasking on flagged events.','Used in pilots',''),
+              ('02','Jade Aerospace GeoAI engine','Deterministic L1/L2 calibration paired with segmentation, NDVI, water-stress, deforestation and tree-count models.','In build','plan')],
+  arch_out=[('Institutions · Per hectare','Compliance &amp; risk reports','EUDR deforestation checks, crop claim verification and carbon MRV for banks, insurers and exporters.'),
+            ('Farmers · Free','Field alerts straight to the phone','Voice and text crop alerts sent over WhatsApp (Brazil), WeChat (China) and SMS.')],
+  arch_foot='<b class="num">10</b> pilots delivered', arch_link='Open interactive sample',
+  arch_cap=('Architecture','AgriEasy GeoAI · satellite to field'),
   index=[('Agriculture','Emergence, field boundaries, crop health (NDVI), soil moisture, yield and harvest timing'),
          ('Forests and carbon','Tree counts, forest cover and health, EUDR deforestation checks, carbon monitoring'),
          ('Mining and geology','Ongoing mine monitoring, ground subsidence, geohazards before and after'),
@@ -52,10 +58,10 @@ T = {
          ('Oceans','Ship detection, coastline change, aquaculture rafts, red and green tides'),
          ('Cities and assets','Construction progress, oil storage estimates, airport activity, 3D city models')],
   proof_h='10 pilot projects delivered',
-  proof_p='Each pilot ran the full workflow: collect the data, analyse it, write the report, deliver it, all on Chinese satellite data. We are now building that workflow into an automated platform.',
-  cases=[('farmland.jpg','Coffee plantation','Compared images from four years ago with today to show no forest was cleared. The report meets the EU Deforestation Regulation and can go to lenders.','Export compliance'),
-         ('orbit-dunes.jpg','Carbon credits','Counted and tracked native trees replanted by a low-income farming community. The report became the verification document carbon credit buyers accept.','Carbon markets'),
-         ('mine.jpg','Mine monitoring','Monthly monitoring of a large mining site in Brazil, with data from several satellite operators, delivered on schedule.','Mining')],
+  proof_p='Each pilot ran the full workflow on partner optical and radar constellations: tasking, analysis, report writing and delivery. Jade Aerospace in Hong Kong is now automating that workflow into AgriEasy v1.',
+  cases=[('orbit-pivots.jpg','Satellite optical scene of irrigated agricultural parcels','Coffee plantation','Compared images from four years ago with today to show no forest was cleared. The report meets the EU Deforestation Regulation and can go to lenders.'),
+         ('farmland.jpg','Satellite optical scene of native forest canopy and rural farmland','Carbon credits','Counted and tracked native trees replanted by a low-income farming community. The report became the verification document carbon credit buyers accept.'),
+         ('mine.jpg','Aerial monitoring scene of a mining site','Mine monitoring','Monthly monitoring of a large mining site in Brazil, with data from several satellite operators, delivered on schedule.')],
   cases_note='Client names stay private under NDA. Images are representative.',
   pilot_k=('Sector','Data','Deliverable'),
   pilot_v=[('Export compliance','Optical, four years apart','EUDR deforestation report'),('Carbon markets','Optical, tree-by-tree counts','Verification report for credit buyers'),('Mining, Brazil','Optical from several operators','Monthly monitoring reports')],
@@ -64,21 +70,20 @@ T = {
   sheet=[('orbit-pivots.jpg','Scene A','Centre pivots'),('orbit-dam.jpg','Scene B','Dam and reservoir'),('orbit-dunes.jpg','Scene C','Dunes and lagoon'),('orbit-fields.jpg','Scene D','Field mosaic')],
   tl_h='Seven years of groundwork',
   tl=[('2019','Alya Space founded in Brazil','Wins the Brazilian Air Force Amazonia 4.0 challenge','Done',''),
-      ('2020','Two years with the Brazilian Air Force','Residency at IEAv / DCTA to validate the work','Done',''),
+      ('2020','Two years with the Brazilian Air Force','Residency at IEAv / DCTA to validate the satellite architecture','Done',''),
       ('2022','Paper at IAC Paris','International Astronautical Congress','Done',''),
-      ('2023–24','Constellation designed and filed','Jianguo Chai and Ruoyu Li join; Alya Nanosatellites opens in Paris; ITU filing through ANATEL; G20 Space speaker','Done',''),
-      ('2025','Jade Aerospace founded in Hong Kong','Selected for the Microsoft × HKSTP Co-Ideation programme','Done',''),
-      ('2026','10 pilot projects delivered','Mining, coffee, carbon and land projects in Brazil and Africa; InnoCarnival 2026 space zone, Hong Kong','Done','now'),
-      ('2027','Partners for satellites, stations and calibration','Build the first satellites and the Tucano ground station with partners','Planned','plan'),
-      ('2027','AgriEasy first version','Satellite data, AI analysis and alerts, with the first trial users','Planned','plan'),
-      ('2027','First paying customer','An insurer or bank, paying per hectare','Planned','plan'),
-      ('2028','First satellite launch','Target for the first satellites of the constellation','Target','plan')],
+      ('2023–24','Constellation designed and filed','Jianguo Chai and Ruoyu Li join; Alya Nanosatellites opens in Paris; 216-satellite ITU filing and 6 Brazilian RF grants via ANATEL; G20 Space speaker','Done',''),
+      ('2025','Jade Aerospace founded in Hong Kong','Incorporated in August 2025; selected for the Microsoft × HKSTP Co-Ideation programme','Done',''),
+      ('2026','10 pilot projects delivered','Coffee EUDR, native-tree carbon, land and mining pilots in Brazil and Africa; Rhea Lau joins Jade Aerospace in Hong Kong; live demos at InnoCarnival 2026 and AI Congress HK','Done','now'),
+      ('2027','AgriEasy v1 &amp; first paying institutional customer','Automated optical and radar GeoAI platform with WhatsApp and WeChat alerts; first bank, insurer or exporter paying per hectare','Planned','plan'),
+      ('2027','Partners for satellites, ground stations and calibration','Build the first satellites and the Tucano ground station with partners','Planned','plan'),
+      ('2028','First satellite launch','Target for the first satellites of the Alya Space constellation','Target','plan')],
   team_h='The team',
-  team_p='Aila, Jianguo and Ruoyu have delivered every pilot together since 2023. Rhea is turning that workflow into the AI platform.',
-  team=[('aila','Aila Raquel','Founder & CEO','Founder of Alya Space, Alya Nanosatellites and Jade Aerospace. Designed the constellation. Winner of the Brazilian Air Force Amazonia 4.0 challenge.'),
-        ('chai','Jianguo Chai','CTO, Satellite & Ground Systems','Led ground station builds for more than 20 satellite projects, including Nigeria, Venezuela, Pakistan and Algeria.'),
-        ('rhea','Rhea Lau','CTO, GeoAI','Geophysics and machine learning. ML research at SLB, then Arup and Fugro in Hong Kong. Leads the AI platform.'),
-        ('li','Ruoyu Li','COO, Remote Sensing & Data Fusion','Remote sensing engineer. MSc in Applied GIS from the National University of Singapore. Multi-source satellite and drone data.')],
+  team_p='Aila Raquel and Rhea Lau lead Jade Aerospace in Hong Kong, automating the AgriEasy GeoAI platform. Together with Jianguo Chai and Ruoyu Li, the group has delivered 10 satellite pilots across Brazil and Africa since 2023.',
+  team=[('aila','Aila Raquel','Founder &amp; CEO','Founder of Jade Aerospace (Hong Kong), Alya Space (Brazil) and Alya Nanosatellites (Paris). Designed the 216-satellite constellation, led the ITU filing and six Brazilian RF grants, and won the Brazilian Air Force Amazonia 4.0 challenge.'),
+        ('rhea','Rhea Lau','Co-Founder &amp; CTO, GeoAI','Leads the AgriEasy GeoAI platform in Hong Kong. Granted US machine learning patent from SLB; former APAC GeoAI lead at Fugro and engineer at Arup. MSc from ETH Zurich (joint programme) and BSc from Imperial College London.'),
+        ('chai','Jianguo Chai','Head of Satellite &amp; Ground Systems','Led ground station construction and testing for more than 20 satellite projects, including Nigeria, Venezuela, Pakistan and Algeria. MSc in Space Science from the International Space University.'),
+        ('li','Ruoyu Li','COO, Remote Sensing &amp; Data Ops','Remote sensing engineer leading multi-source optical, SAR and UAV data processing across all 10 delivered pilots since 2023. MSc in Applied GIS from the National University of Singapore.')],
   hk_alt='Jade at the HKSTP space exhibit, InnoCarnival 2026, Hong Kong', hk_cap=('Hong Kong','InnoCarnival 2026 space zone'),
   crew=[('event-1.jpg','Team at a space industry event'),('event-2.jpg','Team at the Alya Space stand'),('event-3.jpg','Group photo with partners')],
   marks=['Microsoft × HKSTP Co-Ideation','Brazilian Air Force IEAv / DCTA','Amazonia 4.0 challenge winner','Bahia state government','IAC Paris 2022','G20 Space 2024'],
@@ -91,42 +96,49 @@ T = {
 'zh': dict(
   lang='zh-Hans', p='../', other='../', otherlabel='EN', otherhreflang='en',
   title='玉航天 Jade Aerospace | 卫星星座、地面站与 AI 遥感分析',
-  desc='玉航天是一家香港公司，建设完整的对地观测链条：216 颗卫星星座、巴西已获许可的地面站、定标场，以及 AI 遥感分析。',
-  ogdesc='216 颗卫星星座、巴西已获许可的地面站与 AI 遥感分析，立足香港。',
+  desc='玉航天（香港）已依托合作卫星星座交付 10 个卫星分析试点，正把这套流程做成农易（AgriEasy）GeoAI 平台。姊妹公司 Alya Space 在巴西持有 6 个已获许可的地面站站址和 216 颗卫星的 ITU 申报。',
+  ogdesc='立足香港，已依托合作卫星星座交付 10 个卫星分析试点，正自动化为农易平台；姊妹公司 Alya Space 持有巴西 6 个地面站站址与 216 颗卫星 ITU 申报。',
   ogtitle='玉航天 Jade Aerospace · 从轨道到田间。', ogurl='https://jadeaerospace.com/zh/',
   skip='跳到正文', themeLabel='切换浅色 / 深色',
-  nav=[('orbit','卫星星座'),('ground','地面站'),('field','农易'),('proof','项目'),('team','团队')],
+  nav=[('#orbit','卫星星座'),('#ground','地面站'),('#field','农易'),('../demo/','演示'),('#proof','项目'),('#team','团队')],
   contact='联系我们',
   rail=[('orbit','轨道'),('ground','地面站'),('calibration','定标场'),('field','田间'),('proof','项目'),('timeline','历程'),('team','团队'),('contact','联系')],
   railLabel='页面导航',
-  sceneL='玉航天 · 对地观测', sceneR='光学影像 · 灌溉农田',
+  sceneL='玉航天 · 香港', sceneR='光学影像 · 灌溉农田',
   h1='从轨道<br>到田间。',
-  lede='玉航天正在建设完整的对地观测链条：216 颗卫星星座、巴西已获许可的地面站、定标场，以及把影像变成结论的 AI，服务农业、林业和矿业。',
-  cta1='联系我们', cta2='了解整条链',
-  collar=[('216','颗卫星，星座设计',''),('24','个轨道面',''),('6','个巴西已获许可的地面站站址',''),('2028','首次发射目标','plan')],
+  lede='玉航天（香港）已依托合作卫星星座，为农业、林业和矿业交付 10 个卫星分析试点，目前正把这套流程自动化为农易（AgriEasy）GeoAI 平台。姊妹公司 Alya Space 持有 216 颗卫星的 ITU 申报，以及巴西 6 个已获许可的 S/X 频段地面站站址。首批卫星计划于 2028 年发射。',
+  cta_demo='查看农易交互演示', cta_contact='联系我们',
+  collar=[('10','个试点已交付（合作卫星星座）',''),('6','个巴西已获许可 S/X 频段站址（Alya Space）',''),('216','颗卫星完成 ITU 申报设计（Alya Space）',''),('2028','首次卫星发射目标','plan')],
   orbit_h='光学与雷达卫星组成的星座',
-  orbit_p='光学卫星看清地块细节和作物长势；雷达卫星昼夜成像、穿透云层，雨季也不再是盲区。设计和申报已经完成，下一步是研制。',
+  orbit_p='光学卫星看清地块细节和作物长势；雷达卫星昼夜成像、穿透云层，雨季也不再是盲区。216 颗卫星设计与 ITU 申报由姊妹公司 Alya Space（巴西）与 Alya Nanosatellites（巴黎）持有。自有卫星发射之前，玉航天使用合作星座的数据开展工作。',
   orbit_cap=('示意图','星座概念'),
   spec=[('星座','<span class="num">216</span> 颗卫星，<span class="num">24</span> 个轨道面',''),
         ('每个轨道面','<span class="num">7</span> 颗光学 + <span class="num">2</span> 颗 SAR 雷达卫星',''),
         ('光学','<span class="num">0.5 米</span>全色 + 近红外',''),
         ('雷达','穿透云层，昼夜成像',''),
         ('部署','分两期：Alya-1 与 Alya-2，各 <span class="num">108</span> 颗',''),
-        ('ITU 申报','网络代号 ALYASPC，经巴西 ANATEL 提交','已提交'),
-        ('频率许可','ANATEL','已获批'),
+        ('ITU 申报','网络代号 ALYASPC，由 Alya Space 经巴西 ANATEL 提交','已提交'),
+        ('频率许可','ANATEL（由 Alya Space Brasil 持有）','已获批'),
         ('首次发射','<span class="num">2028</span> 年','目标')],
   ground_h='南美的数据落脚点',
-  ground_p='巴西 6 个已获许可的地面站站址。首站位于巴伊亚州图卡诺，已完成总体规划和建筑方案；巴伊亚州政府支持在州科技园设立控制中心。',
+  ground_p='姊妹公司 Alya Space 在巴西持有 6 个已获许可的 S/X 频段地面站站址。首站位于巴伊亚州图卡诺，已完成总体规划和建筑方案；巴伊亚州政府支持在州科技园设立控制中心。',
   ground_cap=('设计效果图','图卡诺地面站，巴伊亚州'),
-  bands=[('S 频段','测控（TT&amp;C）'),('X 频段','影像与载荷数据下传'),('6 个站址','巴西境内已获许可'),('图卡诺','总体规划与建筑方案已完成')],
+  bands=[('S 频段','测控（TT&amp;C）'),('X 频段','影像与载荷数据下传'),('6 个站址','Alya Space 在巴西已获许可'),('图卡诺','总体规划与建筑方案已完成')],
   strip=[('gs-front.jpg','设计效果图','站房'),('gs-control.jpg','设计效果图','控制室'),('orbit-salvador.jpg','卫星视角','沿海城市')],
   calib_h='晴空下的定标场',
   calib_p=['定标场位于巴西东北部半干旱区的图卡诺站址，全年云量少，可安排的过境观测次数多。',
            '光学传感器用地面反射靶标定标，SAR 雷达用角反射器定标。定标场服务我们自己的卫星，也可以为其他运营商提供定标服务。'],
   field_h='从影像到结论',
-  field_p='AgriEasy 农易在香港研发：把卫星影像和气象数据交给 AI 分析，再给中小农户推送作物提示。农户免费使用，银行、保险公司和出口商按面积付费。',
+  field_p='玉航天正在香港研发农易（AgriEasy），使用合作光学与雷达卫星星座的数据，不必等自有卫星发射。GeoAI 模型把卫星影像和气象数据变成可审计的合规报告，按面积提供给银行、保险公司和出口商，同时向中小农户免费推送语音和文字作物提示。',
   channels=[('微信','中国'),('WhatsApp','巴西'),('短信','通用')],
-  globe_alt='AgriEasy 农易：从太空到你的农场，卫星数据经 AI 分析，提示土壤、水、气候、生产与信贷。',
+  # 农易系统流程示意（田间部分左侧）
+  arch_head=('农易 GeoAI · 系统流程','香港 · 合作卫星星座'),
+  arch_steps=[('01','合作卫星与气象数据源','大范围光学筛查、穿云 SAR 雷达监测，并在异常地块按需调用 0.5 米商业光学影像。','试点在用',''),
+              ('02','玉航天 GeoAI 引擎','确定性 L1/L2 辐射与雷达定标，结合地块分割、NDVI、水分胁迫、毁林核查与树木计数模型。','研发中','plan')],
+  arch_out=[('机构客户 · 按面积付费','合规与风控报告','面向银行、保险公司与出口商的 EUDR 毁林核查、农险理赔核验与碳汇 MRV 报告。'),
+            ('中小农户 · 免费使用','手机直达的田间提醒','通过微信（中国）、WhatsApp（巴西）与短信直达农户的语音与文字提示。')],
+  arch_foot='已交付 <b class="num">10</b> 个试点', arch_link='打开交互演示',
+  arch_cap=('系统架构','农易 GeoAI · 从卫星到田间'),
   index=[('农业','出苗率、种植边界、长势（NDVI）、土壤湿度、产量与成熟期'),
          ('林业与碳汇','树木计数、森林覆盖与健康、EUDR 毁林核查、碳汇监测'),
          ('矿业与地质','矿区持续监测、地面沉降、地质灾害前后对比'),
@@ -134,10 +146,10 @@ T = {
          ('海洋','船只检测、海岸线变化、养殖浮筏、赤潮绿潮'),
          ('城市与资产','施工进度、原油储量估算、机场动态、城市三维重建')],
   proof_h='10 个试点项目已交付',
-  proof_p='每个试点都走完了完整流程：采集数据、分析、编写报告、交付，全部使用中国卫星数据。现在我们正把这套流程开发成自动化平台。',
-  cases=[('farmland.jpg','咖啡种植园','对比 4 年前与当前影像，证明没有毁林。报告符合欧盟毁林法规（EUDR），也可提交给贷款方。','出口合规'),
-         ('orbit-dunes.jpg','碳信用','对低收入农业社区补种的原生树进行卫星计数与监测，报告成为碳信用买家认可的核查文件。','碳市场'),
-         ('mine.jpg','矿区监测','为巴西一个大型矿区按月持续监测，协调多家卫星运营商的数据，按时交付。','矿业')],
+  proof_p='每个试点都在合作光学与雷达卫星星座上走完了完整流程：数据采集、分析、编写报告与交付。香港玉航天目前正把这套流程自动化为农易 v1 平台。',
+  cases=[('orbit-pivots.jpg','灌溉农田卫星光学影像','咖啡种植园','对比 4 年前与当前影像，证明没有毁林。报告符合欧盟毁林法规（EUDR），也可提交给贷款方。'),
+         ('farmland.jpg','原生林冠与乡村农地卫星光学影像','碳信用','对低收入农业社区补种的原生树进行卫星计数与监测，报告成为碳信用买家认可的核查文件。'),
+         ('mine.jpg','矿区航拍监测影像','矿区监测','为巴西一个大型矿区按月持续监测，协调多家卫星运营商的数据，按时交付。')],
   cases_note='客户名称受保密协议约束，不予公开。图片仅作示意。',
   pilot_k=('行业','数据','交付'),
   pilot_v=[('出口合规','光学影像，相隔四年','EUDR 毁林核查报告'),('碳市场','光学影像，逐棵计数','供碳信用买家使用的核查报告'),('矿业，巴西','多家运营商的光学数据','每月监测报告')],
@@ -146,21 +158,20 @@ T = {
   sheet=[('orbit-pivots.jpg','影像 A','中心支轴喷灌'),('orbit-dam.jpg','影像 B','水坝与水库'),('orbit-dunes.jpg','影像 C','沙丘与潟湖'),('orbit-fields.jpg','影像 D','农田拼块')],
   tl_h='七年的前期积累',
   tl=[('2019','Alya Space 在巴西成立','获巴西空军 Amazonia 4.0 挑战赛冠军','已完成',''),
-      ('2020','与巴西空军合作两年','在 IEAv / DCTA 驻所验证','已完成',''),
+      ('2020','与巴西空军合作两年','在 IEAv / DCTA 驻所验证卫星方案','已完成',''),
       ('2022','巴黎国际宇航大会发表论文','International Astronautical Congress (IAC)','已完成',''),
-      ('2023–24','星座完成设计并申报','Jianguo Chai、Ruoyu Li 加入；Alya Nanosatellites 在巴黎成立；经 ANATEL 向 ITU 申报；G20 航天会议演讲','已完成',''),
-      ('2025','玉航天在香港成立','入选 Microsoft × HKSTP 共创计划','已完成',''),
-      ('2026','10 个试点项目交付','巴西和非洲的矿业、咖啡、碳汇与土地项目；InnoCarnival 2026 香港太空展区','已完成','now'),
-      ('2027','卫星、地面站与定标场合作伙伴','与合作伙伴一起推进首批卫星和图卡诺地面站','计划中','plan'),
-      ('2027','农易最小可用版本','卫星数据、AI 分析与提示推送，首批试用用户','计划中','plan'),
-      ('2027','首个付费客户','保险公司或银行，按面积付费','计划中','plan'),
-      ('2028','首次卫星发射','星座首批卫星的发射目标','目标','plan')],
+      ('2023–24','星座完成设计并申报','Jianguo Chai、Ruoyu Li 加入；Alya Nanosatellites 在巴黎成立；经 ANATEL 完成 216 颗卫星 ITU 申报与 6 项巴西频谱许可；G20 航天会议演讲','已完成',''),
+      ('2025','玉航天在香港成立','2025 年 8 月在香港注册；入选 Microsoft × HKSTP 共创计划','已完成',''),
+      ('2026','10 个试点项目交付','巴西与非洲的咖啡 EUDR、原生树碳汇、土地与矿业试点；Rhea Lau 加入香港玉航天；在 InnoCarnival 2026 与 AI Congress HK 进行现场演示','已完成','now'),
+      ('2027','农易 v1 与首个机构付费客户','上线光学与雷达自动化 GeoAI 平台及微信、WhatsApp 提醒；签约首个按面积付费的银行、保险或出口机构客户','计划中','plan'),
+      ('2027','卫星、地面站与定标场合作','与合作伙伴推进首批卫星研制和图卡诺地面站建设','计划中','plan'),
+      ('2028','首次卫星发射','Alya Space 星座首批卫星发射目标','目标','plan')],
   team_h='团队',
-  team_p='Aila、Jianguo Chai 和 Ruoyu Li 自 2023 年起一起交付了全部试点项目；Rhea 负责把这套流程做成 AI 平台。',
-  team=[('aila','Aila Raquel','创始人兼 CEO','Alya Space、Alya Nanosatellites 与玉航天创始人，负责星座设计；巴西空军 Amazonia 4.0 挑战赛冠军。'),
-        ('chai','Jianguo Chai','CTO · 卫星与地面系统','主持尼日利亚、委内瑞拉、巴基斯坦、阿尔及利亚等 20 多个卫星项目的地面站建设。'),
-        ('rhea','Rhea Lau','CTO · GeoAI','地球物理与机器学习背景；斯伦贝谢（SLB）机器学习研究，奥雅纳（Arup）、辉固（Fugro）香港。负责 AI 平台研发。'),
-        ('li','Ruoyu Li','COO · 遥感与数据融合','遥感工程师，新加坡国立大学应用地理信息系统硕士；多源卫星与无人机数据处理。')],
+  team_p='Aila Raquel 与 Rhea Lau 在香港共同领导玉航天，推进农易 GeoAI 平台自动化研发；连同 Jianguo Chai 与 Ruoyu Li，团队自 2023 年起已在巴西和非洲交付 10 个卫星项目。',
+  team=[('aila','Aila Raquel','创始人兼 CEO','玉航天（香港）、Alya Space（巴西）与 Alya Nanosatellites（巴黎）创始人。主导 216 颗卫星星座设计、ITU 申报及巴西 6 项地面站频谱许可，曾获巴西空军 Amazonia 4.0 挑战赛冠军。'),
+        ('rhea','Rhea Lau','联合创始人兼 CTO · GeoAI','在香港主导农易 GeoAI 平台研发。拥有斯伦贝谢（SLB）美国授权机器学习专利，曾任辉固（Fugro）亚太区 GeoAI 负责人，也曾在奥雅纳（Arup）担任工程师；苏黎世联邦理工学院（ETH Zurich）联合硕士、帝国理工学院学士。'),
+        ('chai','Jianguo Chai','卫星与地面系统负责人','曾主持尼日利亚、委内瑞拉、巴基斯坦、阿尔及利亚等 20 多个卫星项目的地面站建设与测试，国际空间大学（ISU）空间科学硕士。'),
+        ('li','Ruoyu Li','COO · 遥感与数据运营','遥感工程师，新加坡国立大学应用地理信息系统硕士；自 2023 年起负责全部 10 个已交付试点项目的多源光学、雷达与无人机数据处理。')],
   hk_alt='玉航天在 InnoCarnival 2026 香港太空展区', hk_cap=('香港','InnoCarnival 2026 太空展区'),
   crew=[('event-1.jpg','团队参加航天行业活动'),('event-2.jpg','团队在 Alya Space 展位'),('event-3.jpg','与合作伙伴合影')],
   marks=['Microsoft × HKSTP 共创计划','巴西空军 IEAv / DCTA','Amazonia 4.0 挑战赛冠军','巴伊亚州政府','2022 巴黎国际宇航大会','2024 G20 航天会议'],
@@ -173,7 +184,7 @@ T = {
 
 def page(L):
     d=T[L]; p=d['p']; A=p+'assets/'
-    nav=''.join(f'<a href="#{i}">{t}</a>' for i,t in d['nav'])
+    nav=''.join(f'<a href="{h}">{t}</a>' for h,t in d['nav'])
     rail=''.join(f'<li><a href="#{i}">{t}</a></li>' for i,t in d['rail'])
     collar=''.join(f'<div class="{c}"><b>{n}</b><span>{t}</span></div>' for n,t,c in d['collar'])
     def tag(s):
@@ -187,7 +198,11 @@ def page(L):
     ch=''.join(f'<span><b>{a}</b> · {b}</span>' for a,b in d['channels'])
     idx=''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in d['index'])
     K=d['pilot_k']
-    cases=''.join(f'<article class="pilot"><div class="frame"><img src="{A}{f}" alt="" loading="lazy"></div><div class="txt"><h3>{h}</h3><p>{t}</p><table class="spec"><tbody><tr><th scope="row">{K[0]}</th><td>{v[0]}</td></tr><tr><th scope="row">{K[1]}</th><td>{v[1]}</td></tr><tr><th scope="row">{K[2]}</th><td>{v[2]}</td></tr></tbody></table></div></article>' for (f,h,t,u),v in zip(d['cases'],d['pilot_v']))
+    cases=''.join(f'<article class="pilot"><div class="frame"><img src="{A}{f}" alt="{alt}" loading="lazy"></div><div class="txt"><h3>{h}</h3><p>{t}</p><table class="spec"><tbody><tr><th scope="row">{K[0]}</th><td>{v[0]}</td></tr><tr><th scope="row">{K[1]}</th><td>{v[1]}</td></tr><tr><th scope="row">{K[2]}</th><td>{v[2]}</td></tr></tbody></table></div></article>' for (f,alt,h,t),v in zip(d['cases'],d['pilot_v']))
+    # AgriEasy architecture schematic: two steps joined by link lines, then the two outputs
+    LINK='\n          <div class="arch-link" aria-hidden="true"></div>\n          '
+    steps=LINK.join(f'<div class="arch-step"><span class="num">{n}</span><div><b>{h}</b><p>{t}</p></div><span class="tag{" "+c if c else ""}">{s}</span></div>' for n,h,t,s,c in d['arch_steps'])
+    outs='\n            '.join(f'<div><span class="lbl">{l}</span><b>{h}</b><p>{t}</p></div>' for l,h,t in d['arch_out'])
     sb=lambda lab: '<div class="scalebar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
     c=d['calib_svg']
     calsvg=f'''<figure class="calib-plate frame"><svg viewBox="0 0 1200 420" role="img" aria-label="{c[3]}">
@@ -273,8 +288,8 @@ def page(L):
       <h1>{d['h1']}</h1>
       <p class="lede">{d['lede']}</p>
       <div class="actions">
-        <a class="btn" href="#contact">{d['cta1']} {ARROW}</a>
-        <a class="btn ghost" href="#orbit">{d['cta2']} {DOWN}</a>
+        <a class="btn" href="{p}demo/">{d['cta_demo']} {ARROW}</a>
+        <a class="btn ghost" href="#contact">{d['cta_contact']} {ARROW}</a>
       </div>
     </div>
     <div class="collar">{collar}</div>
@@ -325,11 +340,23 @@ def page(L):
 <section class="sec field" id="field">
   <div class="wrap">{sb(d['stages'][2])}</div>
   <div class="wrap grid12">
-    <div class="globe"><img src="{A}agrieasy-globe.jpg" alt="{d['globe_alt']}" loading="lazy"></div>
+    <figure class="arch-wrap">
+      <div class="arch frame">
+        <div class="arch-head"><span>{d['arch_head'][0]}</span><span>{d['arch_head'][1]}</span></div>
+        <div class="arch-body">
+          {steps}{LINK}<div class="arch-out">
+            {outs}
+          </div>
+        </div>
+        <div class="arch-foot"><span>{d['arch_foot']}</span><a href="{p}demo/">{d['arch_link']} {ARROW}</a></div>
+      </div>
+      <figcaption class="cap"><span>{d['arch_cap'][0]}</span><b>{d['arch_cap'][1]}</b></figcaption>
+    </figure>
     <div class="side">
       <h2>{d['field_h']}</h2>
       <p style="color:var(--ink-2);margin-top:22px">{d['field_p']}</p>
       <div class="channels">{ch}</div>
+      <div class="actions"><a class="btn" href="{p}demo/">{d['cta_demo']} {ARROW}</a></div>
       <ul class="index">{idx}</ul>
     </div>
   </div>
