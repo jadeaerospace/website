@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>AgriEasy Interactive Sample Demo - Jade Aerospace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#061418;--bg2:#0B1D23;--bg3:#0F262E;--ink:#F2F8F8;--ink2:#B4C8CA;--ink3:#7C989C;
+  --jade:#51BAC1;--jade-dim:rgba(81,186,193,.14);--peach:#F6CDB4;--peach-dim:rgba(246,205,180,.13);
+  --rule:rgba(232,243,244,.12);--rule2:rgba(232,243,244,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Manrope',-apple-system,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--jade);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.topbar{
+  border-bottom:1px solid var(--rule);background:rgba(6,20,24,.92);
+  position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+}
+.topbar-in{
+  max-width:1120px;margin:0 auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:28px;display:block}
+.brand .sep{width:1px;height:18px;background:var(--rule2)}
+.brand span{font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.top-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;
+  border:1px solid var(--rule2);background:var(--bg2);color:var(--ink);
+  font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;
+}
+.btn:hover{border-color:var(--jade);color:var(--jade);text-decoration:none}
+.btn.primary{background:var(--jade);border-color:var(--jade);color:#061418;font-weight:600}
+.btn.primary:hover{opacity:.9;color:#061418}
+
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:28px}
+
+.notice{
+  border:1px solid rgba(246,205,180,.35);border-left:3px solid var(--peach);
+  background:var(--peach-dim);padding:11px 15px;
+  font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--peach);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.hero h1{
+  margin:8px 0 10px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3.2vw,2.35rem);
+  line-height:1.15;letter-spacing:-.02em;max-width:820px;
+}
+.kicker{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
+.hero p{margin:0;color:var(--ink2);max-width:760px}
+
+.section-bar{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px;
+}
+.section-bar h2{margin:4px 0 0;font-family:'Space Grotesk',sans-serif;font-size:1.3rem;letter-spacing:-.01em}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab-btn{
+  font-family:'Geist Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 14px;border:1px solid var(--rule2);background:var(--bg2);color:var(--ink2);cursor:pointer;
+}
+.tab-btn[aria-selected="true"]{background:var(--jade);border-color:var(--jade);color:#061418;font-weight:600}
+
+.panel{border:1px solid var(--rule);background:var(--bg2);padding:20px}
+.grid-2{display:grid;grid-template-columns:1.18fr 1fr;gap:20px;align-items:start}
+@media (max-width:860px){.grid-2{grid-template-columns:1fr}}
+
+.frame{position:relative;border:1px solid var(--rule2);background:#040d10;overflow:hidden}
+.tk{position:absolute;width:10px;height:10px;border-color:var(--jade);border-style:solid;z-index:5;pointer-events:none}
+.tk.tl{top:8px;left:8px;border-width:1.5px 0 0 1.5px}
+.tk.tr{top:8px;right:8px;border-width:1.5px 1.5px 0 0}
+.tk.bl{bottom:8px;left:8px;border-width:0 0 1.5px 1.5px}
+.tk.br{bottom:8px;right:8px;border-width:0 1.5px 1.5px 0}
+.frame-cap{
+  display:flex;justify-content:space-between;gap:8px;padding:8px 12px;
+  border-top:1px solid var(--rule);background:var(--bg);
+  font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);
+}
+
+/* Before/after slider */
+.cmp{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .after-layer{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 50%)}
+.cmp .after-layer img{filter:saturate(1.22) contrast(1.08) hue-rotate(-8deg)}
+.cmp svg.poly{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.cmp-divider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--jade);z-index:4;pointer-events:none}
+.cmp-label{
+  position:absolute;top:14px;z-index:4;padding:4px 9px;
+  background:rgba(6,20,24,.82);border:1px solid var(--rule2);
+  font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:var(--ink);
+}
+.cmp-label.l{left:14px}
+.cmp-label.r{right:14px;border-color:rgba(81,186,193,.55);color:var(--jade)}
+.slider-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg3);border-top:1px solid var(--rule)}
+.slider-row label{font-family:'Geist Mono',monospace;font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.slider-row input[type=range]{flex:1;accent-color:var(--jade)}
+
+/* Tables & tags */
+.tag{
+  display:inline-block;padding:2px 8px;font-family:'Geist Mono',monospace;font-size:10.5px;
+  letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(81,186,193,.45);
+  background:var(--jade-dim);color:var(--jade);
+}
+.tag.warn{border-color:rgba(246,205,180,.45);background:var(--peach-dim);color:var(--peach)}
+table.audit{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+table.audit td{padding:8px 4px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.audit tr:last-child td{border-bottom:0}
+table.audit td:first-child{width:42%;color:var(--ink3);font-family:'Geist Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+table.audit td.val{color:var(--ink);font-weight:500}
+.mono{font-family:'Geist Mono',monospace}
+.audit-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* Canopy toggle */
+.canopy-wrap{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden}
+.canopy-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.canopy-wrap svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s}
+.canopy-wrap.hide-boxes svg{opacity:0}
+
+/* Phone / Voice Alert Simulator */
+.sim-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:stretch}
+@media (max-width:860px){.sim-grid{grid-template-columns:1fr}}
+.phone-frame{border:1px solid var(--rule2);background:#081216;display:flex;flex-direction:column}
+.phone-head{
+  padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--bg3);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.phone-head b{font-family:'Space Grotesk',sans-serif;font-size:15px}
+.phone-body{padding:18px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.bubble{
+  border:1px solid rgba(81,186,193,.35);border-left:3px solid var(--jade);
+  background:var(--bg2);padding:13px 15px;max-width:92%;
+}
+.bubble small{display:block;font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--jade);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.bubble p{margin:0;color:var(--ink);font-size:14.5px}
+.bubble .tr{margin-top:7px;padding-top:7px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink3)}
+
+.audio-box{
+  border:1px solid var(--rule2);background:var(--bg);padding:12px 14px;
+  display:flex;align-items:center;gap:12px;
+}
+.play-btn{
+  width:40px;height:40px;flex:0 0 40px;border:1px solid var(--jade);background:var(--jade);
+  color:#061418;font-family:'Geist Mono',monospace;font-weight:700;font-size:14px;cursor:pointer;
+}
+.play-btn:hover{opacity:.9}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:28px}
+.wave i{display:block;flex:1;background:rgba(81,186,193,.32);height:24%;transition:height .18s}
+.wave.playing i{background:var(--jade);animation:pulse .75s infinite alternate}
+.wave.playing i:nth-child(odd){animation-delay:.15s}
+.wave.playing i:nth-child(3n){animation-delay:.3s}
+@keyframes pulse{from{height:22%}to{height:92%}}
+.audio-time{font-family:'Geist Mono',monospace;font-size:11.5px;color:var(--ink2);white-space:nowrap}
+
+.bridge{
+  display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center;
+  border:1px solid var(--rule2);border-left:3px solid var(--jade);background:var(--bg2);padding:20px;
+}
+@media (max-width:780px){.bridge{grid-template-columns:1fr}}
+.bridge h3{margin:4px 0 6px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem}
+.bridge p{margin:0;color:var(--ink2);font-size:14px}
+
+.tab-pane[hidden]{display:none}
+@media print{
+  .topbar,.notice,.tabs,.audit-actions,.slider-row,.sim-section,.bridge{display:none!important}
+  body{background:#fff;color:#111}
+  .panel,.frame{border-color:#ccc;background:#fff}
+  table.audit td{color:#111;border-color:#ddd}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <img src="../assets/logo-white.png" alt="Jade Space">
+      <span class="sep"></span>
+      <span>AgriEasy · Interactive Sample Demo</span>
+    </div>
+    <div class="top-links">
+      <a class="btn" href="https://jadeaerospace.com/" target="_blank" rel="noopener">Main Site ↗</a>
+      <a class="btn primary" href="https://rheality.space/demo/" target="_blank" rel="noopener">Live Sentinel-1 Radar Demo ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    <span>ILLUSTRATIVE SAMPLE OUTPUT · CLIENT PILOT DATA UNDER NDA · AUTOMATED AGRIEASY V1 IN PROGRESS</span>
+    <span>JADE AEROSPACE LIMITED (HONG KONG)</span>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">GeoAI Verification &amp; Smallholder Alert Preview</div>
+    <h1>Two outputs from one satellite run: audit-ready compliance documents and phone voice alerts.</h1>
+    <p>Inspect sample institutional compliance reports across EUDR deforestation, optical+SAR crop insurance, and carbon MRV tree counts, then play the local-language WhatsApp and WeChat voice alerts generated for farmers.</p>
+  </section>
+
+  <!-- ==================== MODULE 1: COMPLIANCE REPORT INSPECTOR ==================== -->
+  <section>
+    <div class="section-bar">
+      <div>
+        <div class="kicker">01 / Paying Buyer Output (B2B)</div>
+        <h2>Institutional Compliance Report Inspector</h2>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" type="button" data-pane="p-eudr" aria-selected="true">EUDR Coffee Export</button>
+        <button class="tab-btn" type="button" data-pane="p-ins" aria-selected="false">Optical + SAR Insurance</button>
+        <button class="tab-btn" type="button" data-pane="p-mrv" aria-selected="false">Carbon MRV Tree Count</button>
+      </div>
+    </div>
+
+    <!-- PANE 1: EUDR -->
+    <div class="panel tab-pane" id="p-eudr">
+      <div class="grid-2">
+        <div class="frame">
+          <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+          <div class="cmp" id="eudr-cmp">
+            <img src="../assets/orbit-fields.jpg" alt="2020 baseline satellite scene">
+            <div class="after-layer" id="eudr-after">
+              <img src="../assets/orbit-fields.jpg" alt="2026 verified satellite scene">
+            </div>
+            <svg class="poly" viewBox="0 0 800 500" preserveAspectRatio="none">
+              <polygon points="185,115 585,95 645,355 215,395" fill="rgba(81,186,193,0.12)" stroke="#51BAC1" stroke-width="2.5" stroke-dasharray="8 5"/>
+              <circle cx="185" cy="115" r="4.5" fill="#51BAC1"/>
+              <circle cx="585" cy="95" r="4.5" fill="#51BAC1"/>
+              <circle cx="645" cy="355" r="4.5" fill="#51BAC1"/>
+              <circle cx="215" cy="395" r="4.5" fill="#51BAC1"/>
+              <text x="200" y="142" fill="#F2F8F8" font-family="Geist Mono, monospace" font-size="13">PARCEL ID: BR-BA-0412 (24.6 HA)</text>
+            </svg>
+            <div class="cmp-divider" id="eudr-div"></div>
+            <div class="cmp-label l">DEC 2020 BASELINE</div>
+            <div class="cmp-label r">NOV 2026 VERIFIED</div>
+          </div>
+          <div class="slider-row">
+            <label for="eudr-range">Compare 2020 vs 2026</label>
+            <input id="eudr-range" type="range" min="10" max="90" value="50">
+          </div>
+          <div class="frame-cap">
+            <span>Illustrative Polygon · Bahia Coffee Belt</span>
+            <span>Optical + SAR Multi-Date Check</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="tag">Compliant · Reg (EU) 2023/1115</span>
+          <h3 style="margin:10px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;">EUDR Due-Diligence Statement Pack</h3>
+          <p style="margin:0;color:var(--ink2);font-size:13.5px;">Structured compliance summary formatted for European customs clearance and export trade finance desks.</p>
+          <table class="audit">
+            <tr><td>Cutoff Date Check</td><td class="val">31 Dec 2020 baseline vs. Nov 2026</td></tr>
+            <tr><td>Forest Loss Post-2020</td><td class="val mono" style="color:var(--jade)">0.00% (0.00 ha cleared)</td></tr>
+            <tr><td>Parcel Geometry</td><td class="val mono">24.6 ha · GeoJSON SHA-256 verified</td></tr>
+            <tr><td>Sensor Pipeline</td><td class="val">Wide-area optical/SAR screen + 0.5 m audit check</td></tr>
+            <tr><td>Audit Reproducibility</td><td class="val">Deterministic L1/L2 radiometric log attached</td></tr>
+            <tr><td>Institutional Status</td><td class="val"><span class="tag">Cleared for Export Desk</span></td></tr>
+          </table>
+          <div class="audit-actions">
+            <button type="button" class="btn primary" onclick="window.print()">Print / Save Sample Audit PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 2: INSURANCE -->
+    <div class="panel tab-pane" id="p-ins" hidden>
+      <div class="grid-2">
+        <div class="frame" style="padding:18px 18px 10px;background:#07171c">
+          <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+            <span class="mono" style="font-size:11px;color:var(--ink2);letter-spacing:.08em">PLOT 4 · 12-WEEK OPTICAL NDVI VS. SAR MOISTURE INDEX</span>
+            <span class="tag warn">Cloud Blackout Wk 6-8</span>
+          </div>
+          <svg viewBox="0 0 640 310" style="width:100%;height:auto;display:block">
+            <!-- Cloud blackout band -->
+            <rect x="290" y="24" width="145" height="236" fill="rgba(246,205,180,0.10)" stroke="rgba(246,205,180,0.35)" stroke-dasharray="4 4"/>
+            <text x="304" y="44" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="11">TROPICAL CLOUD COVER</text>
+            <text x="304" y="59" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="10">Optical blind · SAR active</text>
+            <!-- Grid lines -->
+            <line x1="48" y1="260" x2="615" y2="260" stroke="rgba(232,243,244,0.22)"/>
+            <line x1="48" y1="200" x2="615" y2="200" stroke="rgba(232,243,244,0.08)"/>
+            <line x1="48" y1="140" x2="615" y2="140" stroke="rgba(232,243,244,0.08)"/>
+            <line x1="48" y1="80" x2="615" y2="80" stroke="rgba(232,243,244,0.08)"/>
+            <!-- Trigger threshold -->
+            <line x1="48" y1="188" x2="615" y2="188" stroke="#F6CDB4" stroke-width="1.2" stroke-dasharray="6 4"/>
+            <text x="56" y="182" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="10">EARLY STRESS TRIGGER THRESHOLD</text>
+            <!-- Optical NDVI line (breaks during cloud blackout) -->
+            <polyline points="60,115 110,110 160,104 210,108 260,114" fill="none" stroke="#9EB9BC" stroke-width="2.5"/>
+            <polyline points="460,192 510,204 560,170 605,154" fill="none" stroke="#9EB9BC" stroke-width="2.5"/>
+            <!-- SAR Radar continuous line -->
+            <polyline points="60,122 110,118 160,112 210,115 260,124 310,148 360,174 410,196 460,202 510,198 560,164 605,146" fill="none" stroke="#51BAC1" stroke-width="3"/>
+            <circle cx="410" cy="196" r="6" fill="#F6CDB4" stroke="#061418" stroke-width="2"/>
+            <text x="422" y="216" fill="#F6CDB4" font-family="Geist Mono, monospace" font-size="11">WK 8 ALERT FIRED</text>
+            <!-- Week labels -->
+            <g fill="#7C989C" font-family="Geist Mono, monospace" font-size="10">
+              <text x="52" y="280">W1</text><text x="152" y="280">W3</text><text x="252" y="280">W5</text>
+              <text x="352" y="280">W7</text><text x="452" y="280">W9</text><text x="552" y="280">W11</text>
+            </g>
+            <!-- Legend -->
+            <rect x="52" y="290" width="12" height="3" fill="#51BAC1"/><text x="70" y="295" fill="#B4C8CA" font-family="Geist Mono, monospace" font-size="10">SAR Radar (All-Weather)</text>
+            <rect x="245" y="290" width="12" height="3" fill="#9EB9BC"/><text x="263" y="295" fill="#B4C8CA" font-family="Geist Mono, monospace" font-size="10">Optical NDVI (Cloud-Limited)</text>
+          </svg>
+          <div class="frame-cap" style="margin:10px -18px -10px">
+            <span>Tiered Screening: Continuous SAR + Flagged Optical</span>
+            <span>Plot 4 Alert Triggered</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="tag warn">Action Triggered · Plot 4</span>
+          <h3 style="margin:10px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;">Parametric Crop Insurance Monitor</h3>
+          <p style="margin:0;color:var(--ink2);font-size:13.5px;">All-weather SAR radar bridges multi-week tropical cloud cover so insurers detect moisture anomalies early and verify claim boundaries without sending field adjusters to every small farm.</p>
+          <table class="audit">
+            <tr><td>Portfolio Coverage</td><td class="val">Illustrative 4,200 smallholders (100,000 ha)</td></tr>
+            <tr><td>Anomaly Detected</td><td class="val mono" style="color:var(--peach)">Plot 4 · -18% SAR soil-moisture index (Wk 8)</td></tr>
+            <tr><td>Farmer Dispatch</td><td class="val">Automated voice alert sent via WhatsApp / WeChat</td></tr>
+            <tr><td>Tiered COGS Target</td><td class="val mono">&lt;US$0.25 / ha / yr (0.5 m tasked only on flags)</td></tr>
+            <tr><td>Claim Verification</td><td class="val">Timestamped optical+SAR bundle for underwriter</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 3: CARBON MRV -->
+    <div class="panel tab-pane" id="p-mrv" hidden>
+      <div class="grid-2">
+        <div class="frame">
+          <i class="tk tl"></i><i class="tk tr"></i><i class="tk bl"></i><i class="tk br"></i>
+          <div class="canopy-wrap" id="canopy-wrap">
+            <img src="../assets/farmland.jpg" alt="Reforestation parcel aerial view">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="none">
+              <rect x="110" y="95" width="580" height="310" fill="rgba(81,186,193,0.08)" stroke="#51BAC1" stroke-width="2" stroke-dasharray="6 4"/>
+              <g fill="none" stroke="#51BAC1" stroke-width="1.8">
+                <circle cx="190" cy="170" r="22"/><circle cx="245" cy="155" r="18"/><circle cx="305" cy="185" r="24"/>
+                <circle cx="370" cy="160" r="20"/><circle cx="430" cy="190" r="23"/><circle cx="495" cy="165" r="19"/>
+                <circle cx="565" cy="180" r="25"/><circle cx="625" cy="155" r="18"/>
+                <circle cx="215" cy="255" r="24"/><circle cx="285" cy="270" r="20"/><circle cx="350" cy="245" r="22"/>
+                <circle cx="425" cy="275" r="25"/><circle cx="505" cy="255" r="21"/><circle cx="585" cy="270" r="23"/>
+                <circle cx="250" cy="340" r="21"/><circle cx="335" cy="335" r="24"/><circle cx="445" cy="345" r="20"/><circle cx="545" cy="335" r="22"/>
+              </g>
+              <text x="124" y="122" fill="#F2F8F8" font-family="Geist Mono, monospace" font-size="13">GEOAI CANOPY DETECTION · SAMPLE STAND OVERLAY</text>
+            </svg>
+          </div>
+          <div class="slider-row" style="justify-content:space-between">
+            <label>GeoAI Tree-Canopy Overlay</label>
+            <button type="button" class="btn" id="toggle-canopy">Hide Detection Overlay</button>
+          </div>
+          <div class="frame-cap">
+            <span>Native-Tree Reforestation Stand</span>
+            <span>Automated Tree Count + Biomass MRV</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="tag">MRV Audit Ready</span>
+          <h3 style="margin:10px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;">Community Carbon MRV Verification</h3>
+          <p style="margin:0;color:var(--ink2);font-size:13.5px;">Replaces expensive manual field surveys so rural communities replanting native trees can produce audit-grade stand counts for carbon credit buyers.</p>
+          <table class="audit">
+            <tr><td>Verified Native Trees</td><td class="val mono" style="color:var(--jade)">14,820 stems (sample parcel cluster)</td></tr>
+            <tr><td>Canopy Growth (24 mo)</td><td class="val mono">+19.4% canopy cover vs. baseline</td></tr>
+            <tr><td>Ground-Truth Method</td><td class="val">GeoAI crown segmentation calibrated on field plots</td></tr>
+            <tr><td>Verification Cost</td><td class="val">Fraction of manual forestry team audits</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODULE 2: FARMER VOICE ALERT SIMULATOR ==================== -->
+  <section class="sim-section">
+    <div class="section-bar">
+      <div>
+        <div class="kicker">02 / End-User Output (Free for Farmers)</div>
+        <h2>WhatsApp &amp; WeChat Voice Alert Simulator</h2>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn" type="button" id="btn-wa" aria-selected="true">WhatsApp · Brazil (PT-BR)</button>
+        <button class="tab-btn" type="button" id="btn-wc" aria-selected="false">WeChat · China (ZH-CN)</button>
+      </div>
+    </div>
+
+    <div class="sim-grid">
+      <div class="phone-frame">
+        <div class="phone-head">
+          <div>
+            <b id="ch-title">AgriEasy · WhatsApp Alert</b>
+            <div class="mono" id="ch-sub" style="font-size:11px;color:var(--jade)">BRAZIL · PORTUGUESE VOICE + TEXT</div>
+          </div>
+          <span class="tag">Free · Zero App</span>
+        </div>
+        <div class="phone-body">
+          <div class="bubble">
+            <small id="msg-meta">SATELLITE ALERT · PLOT 4 · 06:30 BRT</small>
+            <p id="msg-native">"Alerta AgriEasy: Talhão 4 apresenta estresse hídrico inicial detectado por satélite. Recomenda-se irrigar hoje."</p>
+            <div class="tr" id="msg-en">EN: "AgriEasy alert: Plot 4 shows early water stress detected by satellite. Irrigate today."</div>
+          </div>
+
+          <div class="audio-box">
+            <button type="button" class="play-btn" id="play-btn" aria-label="Play voice alert">▶</button>
+            <div class="wave" id="wave">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span class="audio-time" id="audio-time">0:00</span>
+          </div>
+          <audio id="voice-audio" preload="metadata" src="./audio/alert-pt.mp3"></audio>
+          <p style="margin:0;font-size:12.5px;color:var(--ink3)">Click play to hear the local-language farmer voice message. Delivered straight inside WhatsApp or WeChat so literacy level and GIS training are never barriers.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+        <div>
+          <span class="tag">Why B2B2C Works</span>
+          <h3 style="margin:10px 0 8px;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;">Institutions pay for risk reduction; farmers get actionable alerts free.</h3>
+          <p style="margin:0;color:var(--ink2);font-size:14px;">Selling GIS subscriptions directly to 20-hectare farms fails on customer acquisition cost and literacy. By bundling thousands of smallholders under one bank, crop insurer, or exporter contract, every alert simultaneously protects farmer yield and reduces institutional claim and credit default risk.</p>
+        </div>
+        <table class="audit">
+          <tr><td>Base Portfolio Wedge</td><td class="val mono">HKD 10 (~US$1.28) / ha / yr</td></tr>
+          <tr><td>Farmer Cost</td><td class="val mono" style="color:var(--jade)">$0 (WhatsApp / WeChat / SMS)</td></tr>
+          <tr><td>Institutional Expansion</td><td class="val">US$50K-$300K/yr EUDR, claims &amp; carbon MRV</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODULE 3: LIVE TECHNICAL PROOF BRIDGE ==================== -->
+  <section class="bridge">
+    <div>
+      <div class="kicker">03 / Live Working Satellite Pipeline (CTO Track Record)</div>
+      <h3>Inspect live Sentinel-1 radar verification built by Co-Founder &amp; CTO Rhea Lau</h3>
+      <p>While AgriEasy v1 automates our multi-sensor agricultural pipeline in Hong Kong, technical reviewers can inspect Rhea's live public Sentinel-1 InSAR radar deformation walkthrough and open processing scripts today.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a class="btn primary" style="justify-content:center" href="https://rheality.space/demo/how-it-works.html" target="_blank" rel="noopener">Open Sentinel-1 How-It-Works ↗</a>
+      <a class="btn" style="justify-content:center" href="https://github.com/imrhealau/rheality_page" target="_blank" rel="noopener">Inspect Sentinel-1 Scripts on GitHub ↗</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  // Report inspector tabs
+  const tabBtns = document.querySelectorAll('.section-bar .tab-btn[data-pane]');
+  const panes = document.querySelectorAll('.tab-pane');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.pane;
+      tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      panes.forEach(p => { p.hidden = p.id !== target; });
+    });
+  });
+
+  // EUDR before/after slider
+  const range = document.getElementById('eudr-range');
+  const after = document.getElementById('eudr-after');
+  const div = document.getElementById('eudr-div');
+  if (range) {
+    range.addEventListener('input', () => {
+      const v = range.value;
+      after.style.clipPath = `inset(0 0 0 ${v}%)`;
+      div.style.left = `${v}%`;
+    });
+  }
+
+  // Canopy overlay toggle
+  const tog = document.getElementById('toggle-canopy');
+  const cw = document.getElementById('canopy-wrap');
+  if (tog && cw) {
+    tog.addEventListener('click', () => {
+      const hidden = cw.classList.toggle('hide-boxes');
+      tog.textContent = hidden ? 'Show Detection Overlay' : 'Hide Detection Overlay';
+    });
+  }
+
+  // Voice simulator
+  const CHANNELS = {
+    wa: {
+      title: 'AgriEasy · WhatsApp Alert',
+      sub: 'BRAZIL · PORTUGUESE VOICE + TEXT',
+      meta: 'SATELLITE ALERT · PLOT 4 · 06:30 BRT',
+      native: '"Alerta AgriEasy: Talhão 4 apresenta estresse hídrico inicial detectado por satélite. Recomenda-se irrigar hoje."',
+      en: 'EN: "AgriEasy alert: Plot 4 shows early water stress detected by satellite. Irrigate today."',
+      src: './audio/alert-pt.mp3'
+    },
+    wc: {
+      title: 'AgriEasy · WeChat Alert',
+      sub: 'CHINA · MANDARIN VOICE + TEXT',
+      meta: 'SATELLITE ALERT · PLOT 4 · 06:30 CST',
+      native: '“AgriEasy卫星预警：4号地块检测到早期缺水胁迫信号，建议今天安排灌溉。”',
+      en: 'EN: "AgriEasy satellite alert: Early water stress detected on Plot 4. Irrigate today."',
+      src: './audio/alert-zh.mp3'
+    }
+  };
+  const audio = document.getElementById('voice-audio');
+  const playBtn = document.getElementById('play-btn');
+  const wave = document.getElementById('wave');
+  const timeEl = document.getElementById('audio-time');
+  const btnWa = document.getElementById('btn-wa');
+  const btnWc = document.getElementById('btn-wc');
+
+  function fmt(sec){
+    if (!isFinite(sec)) return '0:00';
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  }
+  function setChannel(key){
+    const c = CHANNELS[key];
+    audio.pause();
+    playBtn.textContent = '▶';
+    wave.classList.remove('playing');
+    document.getElementById('ch-title').textContent = c.title;
+    document.getElementById('ch-sub').textContent = c.sub;
+    document.getElementById('msg-meta').textContent = c.meta;
+    document.getElementById('msg-native').textContent = c.native;
+    document.getElementById('msg-en').textContent = c.en;
+    audio.src = c.src;
+    audio.load();
+    timeEl.textContent = '0:00';
+    btnWa.setAttribute('aria-selected', key === 'wa' ? 'true' : 'false');
+    btnWc.setAttribute('aria-selected', key === 'wc' ? 'true' : 'false');
+  }
+  btnWa.addEventListener('click', () => setChannel('wa'));
+  btnWc.addEventListener('click', () => setChannel('wc'));
+
+  playBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play', () => { playBtn.textContent = '❚❚'; wave.classList.add('playing'); });
+  audio.addEventListener('pause', () => { playBtn.textContent = '▶'; wave.classList.remove('playing'); });
+  audio.addEventListener('ended', () => { playBtn.textContent = '▶'; wave.classList.remove('playing'); });
+  audio.addEventListener('loadedmetadata', () => { timeEl.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', () => { timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; });
+})();
+</script>
+</body>
+</html>
