@@ -47,3 +47,43 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 })();
+
+// Overview intro video: custom play overlay + clickable chapter timestamps.
+(function () {
+  var box = document.querySelector('[data-video-box]');
+  if (!box) return;
+  var video = box.querySelector('video');
+  var cover = box.querySelector('[data-video-play]');
+  if (!video) return;
+  if (cover) video.controls = false;
+
+  function startAt(sec) {
+    if (cover) cover.hidden = true;
+    video.controls = true;
+    if (typeof sec === 'number' && !isNaN(sec)) {
+      if (video.readyState >= 1) {
+        video.currentTime = sec;
+      } else {
+        video.addEventListener('loadedmetadata', function onMeta() {
+          video.removeEventListener('loadedmetadata', onMeta);
+          video.currentTime = sec;
+        });
+      }
+    }
+    var p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  }
+
+  if (cover) {
+    cover.addEventListener('click', function () { startAt(null); });
+  }
+  video.addEventListener('play', function () { if (cover) cover.hidden = true; });
+  video.addEventListener('ended', function () { if (cover) cover.hidden = false; });
+
+  document.querySelectorAll('[data-seek]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = parseFloat(btn.getAttribute('data-seek'));
+      startAt(t);
+    });
+  });
+})();

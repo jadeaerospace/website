@@ -14,12 +14,22 @@ T = {
   skip='Skip to content', themeLabel='Switch light / dark',
   nav=[('#orbit','Constellation'),('#ground','Ground stations'),('#field','AgriEasy'),('demo/','Demo'),('#proof','Work'),('#team','Team')],
   contact='Contact',
-  rail=[('orbit','Orbit'),('ground','Ground'),('calibration','Calibration'),('field','Field'),('proof','Proof'),('timeline','Timeline'),('team','Team'),('contact','Contact')],
+  rail=[('overview','Overview'),('orbit','Orbit'),('ground','Ground'),('calibration','Calibration'),('field','Field'),('proof','Proof'),('timeline','Timeline'),('team','Team'),('contact','Contact')],
   railLabel='Sections',
   sceneL='Jade Aerospace · Hong Kong', sceneR='Optical scene · irrigated farmland',
   h1='From orbit<br>to the field.',
   lede='Jade Aerospace (Hong Kong) has delivered 10 satellite analysis pilots for farms, forests and mines on partner constellations, and is now automating that work into AgriEasy. Sister company Alya Space holds the 216-satellite ITU filing and six licensed S/X-band ground station sites in Brazil. First launch is targeted for 2028.',
-  cta_demo='Explore AgriEasy demo', cta_contact='Contact us',
+  cta_demo='Explore AgriEasy demo', cta_video='Watch 1-min intro', cta_contact='Contact us',
+  vid_h='One minute with the founders',
+  vid_p='Co-founders Aila Raquel and Rhea Lau walk through how AgriEasy pairs partner satellite imagery with GeoAI for financial institutions and smallholders, backed by 10 delivered pilots and Alya Space’s Brazilian ground station licences.',
+  vid_aria='Jade Aerospace 1-minute founder overview video with Aila Raquel and Rhea Lau',
+  vid_play='Play · 01:02',
+  vid_cap=('Founder overview · 01:02','Aila Raquel &amp; Rhea Lau · Hong Kong &amp; Brazil'),
+  vid_chapters=[('00:00',0,'Founders','Aila Raquel (CEO) and Rhea Lau (CTO, GeoAI)'),
+                ('00:15',15.4,'AgriEasy','Optical and SAR radar GeoAI, bank reports and free farmer voice alerts'),
+                ('00:28',28.4,'Pilots','Brazilian Air Force Amazonia 4.0 winner and 10 pilots in coffee, carbon and mining'),
+                ('00:40',39.6,'Infrastructure','6 licensed Brazilian ground sites and 216-satellite constellation filing (Alya Space)')],
+  vid_note='Subtitled in English · 1 min 02 s',
   collar=[('10','pilots delivered on partner constellations',''),('6','licensed Brazilian S/X ground sites (Alya Space)',''),('216','satellites in ITU-filed design (Alya Space)',''),('2028','first satellite launch target','plan')],
   orbit_h='A constellation of optical and radar satellites',
   orbit_p='Optical satellites show field detail and crop health. Radar satellites image at night and through cloud, so the rainy season stops being a blind spot. Sister entities Alya Space (Brazil) and Alya Nanosatellites (Paris) hold the 216-satellite design and ITU filing. Until launch, Jade Aerospace works with data from partner constellations.',
@@ -102,12 +112,22 @@ T = {
   skip='跳到正文', themeLabel='切换浅色 / 深色',
   nav=[('#orbit','卫星星座'),('#ground','地面站'),('#field','农易'),('../demo/','演示'),('#proof','项目'),('#team','团队')],
   contact='联系我们',
-  rail=[('orbit','轨道'),('ground','地面站'),('calibration','定标场'),('field','田间'),('proof','项目'),('timeline','历程'),('team','团队'),('contact','联系')],
+  rail=[('overview','简介'),('orbit','轨道'),('ground','地面站'),('calibration','定标场'),('field','田间'),('proof','项目'),('timeline','历程'),('team','团队'),('contact','联系')],
   railLabel='页面导航',
   sceneL='玉航天 · 香港', sceneR='光学影像 · 灌溉农田',
   h1='从轨道<br>到田间。',
   lede='玉航天（香港）已依托合作卫星星座，为农业、林业和矿业交付 10 个卫星分析试点，目前正把这套流程自动化为农易（AgriEasy）GeoAI 平台。姊妹公司 Alya Space 持有 216 颗卫星的 ITU 申报，以及巴西 6 个已获许可的 S/X 频段地面站站址。首批卫星计划于 2028 年发射。',
-  cta_demo='查看农易交互演示', cta_contact='联系我们',
+  cta_demo='查看农易交互演示', cta_video='观看 1 分钟简介', cta_contact='联系我们',
+  vid_h='一分钟了解玉航天',
+  vid_p='联合创始人 Aila Raquel 与 Rhea Lau 介绍农易（AgriEasy）如何把合作卫星影像与 GeoAI 结合，服务银行、保险机构与中小农户，以及团队已交付的 10 个试点与姊妹公司在巴西的地面站许可。',
+  vid_aria='玉航天创始人一分钟介绍视频（Aila Raquel 与 Rhea Lau）',
+  vid_play='播放 · 01:02',
+  vid_cap=('创始人简介 · 01:02','Aila Raquel &amp; Rhea Lau · 香港与巴西'),
+  vid_chapters=[('00:00',0,'创始人','Aila Raquel（CEO）与 Rhea Lau（联合创始人兼 GeoAI CTO）'),
+                ('00:15',15.4,'农易平台','光学与雷达 GeoAI、银行合规报告与农户免费语音提醒'),
+                ('00:28',28.4,'项目进展','巴西空军 Amazonia 4.0 冠军，已交付 10 个咖啡、碳汇与矿业试点'),
+                ('00:40',39.6,'基础设施','Alya Space 巴西 6 个地面站许可与 216 颗卫星星座规划')],
+  vid_note='配英文字幕 · 1 分 02 秒',
   collar=[('10','个试点已交付（合作卫星星座）',''),('6','个巴西已获许可 S/X 频段站址（Alya Space）',''),('216','颗卫星完成 ITU 申报设计（Alya Space）',''),('2028','首次卫星发射目标','plan')],
   orbit_h='光学与雷达卫星组成的星座',
   orbit_p='光学卫星看清地块细节和作物长势；雷达卫星昼夜成像、穿透云层，雨季也不再是盲区。216 颗卫星设计与 ITU 申报由姊妹公司 Alya Space（巴西）与 Alya Nanosatellites（巴黎）持有。自有卫星发射之前，玉航天使用合作星座的数据开展工作。',
@@ -191,6 +211,7 @@ def page(L):
         if not s: return ''
         cls=' plan' if s in ('Target','目标') else ''
         return f'<span class="tag{cls}">{s}</span>'
+    vid_rows=''.join(f'<tr><th scope="row"><button type="button" class="vid-seek num" data-seek="{sec}">{ts}</button></th><td><b>{k}</b><span>{v}</span></td></tr>' for ts,sec,k,v in d['vid_chapters'])
     spec=''.join(f'<tr><th scope="row">{k}</th><td>{v}{tag(s)}</td></tr>' for k,v,s in d['spec'])
     bands=''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in d['bands'])
     strip=''.join(f'<figure><div class="frame"><img src="{A}{f}" alt="{c2}" loading="lazy"></div><figcaption class="cap"><span>{c1}</span><b>{c2}</b></figcaption></figure>' for f,c1,c2 in d['strip'])
@@ -259,7 +280,7 @@ def page(L):
 <script src="{A}site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#orbit">{d['skip']}</a>
+<a class="skip" href="#overview">{d['skip']}</a>
 
 <!-- ============ TOP BAR ============ -->
 <header class="top">
@@ -289,10 +310,38 @@ def page(L):
       <p class="lede">{d['lede']}</p>
       <div class="actions">
         <a class="btn" href="{p}demo/">{d['cta_demo']} {ARROW}</a>
+        <a class="btn ghost" href="#overview">{d['cta_video']} {ARROW}</a>
         <a class="btn ghost" href="#contact">{d['cta_contact']} {ARROW}</a>
       </div>
     </div>
     <div class="collar">{collar}</div>
+  </div>
+</section>
+
+<!-- ============ OVERVIEW: 1-min founder video ============ -->
+<section class="sec intro" id="overview">
+  <div class="wrap">
+    <div class="sec-head"><h2>{d['vid_h']}</h2><p>{d['vid_p']}</p></div>
+    <div class="grid12">
+      <figure class="intro-media" style="margin:0">
+        <div class="frame video-frame" data-video-box>
+          <video class="intro-video" controls playsinline preload="metadata" poster="{A}intro-poster.jpg" aria-label="{d['vid_aria']}">
+            <source src="{A}jade-intro.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="play-cover" data-video-play aria-label="{d['vid_play']}">
+            <span class="play-badge">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><polygon points="4,2 16,9 4,16" fill="currentColor"/></svg>
+              <span class="mono">{d['vid_play']}</span>
+            </span>
+          </button>
+        </div>
+        <figcaption class="cap"><span>{d['vid_cap'][0]}</span><b>{d['vid_cap'][1]}</b></figcaption>
+      </figure>
+      <div class="intro-side">
+        <table class="spec vid-chapters"><tbody>{vid_rows}</tbody></table>
+        <p class="note">{d['vid_note']}</p>
+      </div>
+    </div>
   </div>
 </section>
 
