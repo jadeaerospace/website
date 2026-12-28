@@ -1,10 +1,12 @@
 // Contact form (sent by FormSubmit to the inbox below; no backend needed) + copy-email button.
 (function () {
   var EMAIL = 'aila@alyaspace.com';
-  var zh = document.documentElement.lang.indexOf('zh') === 0;
-  var T = zh
-    ? { sending: '发送中…', ok: '已收到，我们会尽快回复。', err: '发送失败，请直接发邮件到 ', copied: '已复制' }
-    : { sending: 'Sending…', ok: 'Thanks, we got your message and will reply soon.', err: 'Could not send. Please email ', copied: 'Copied' };
+  var lang = (document.documentElement.lang || '').toLowerCase();
+  var T = lang === 'zh-hant'
+    ? { sending: '傳送中…', ok: '已收到，我們會盡快回覆。', err: '傳送失敗，請直接電郵至 ', copied: '已複製' }
+    : lang.indexOf('zh') === 0
+      ? { sending: '发送中…', ok: '已收到，我们会尽快回复。', err: '发送失败，请直接发邮件到 ', copied: '已复制' }
+      : { sending: 'Sending…', ok: 'Thanks, we got your message and will reply soon.', err: 'Could not send. Please email ', copied: 'Copied' };
 
   var form = document.getElementById('contact-form');
   if (form) form.addEventListener('submit', function (e) {

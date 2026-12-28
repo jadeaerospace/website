@@ -200,6 +200,103 @@ T = {
   copy='复制邮箱', f_name='姓名', f_email='邮箱', f_org='机构', f_msg='留言', f_send='发送',
   foot='© 2026 玉航天有限公司 Jade Aerospace Limited · 香港',
   fonts='family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap',
+),
+'zh-hant': dict(
+  lang='zh-Hant', p='../', other='../', otherlabel='EN', otherhreflang='en',
+  title='玉航天 Jade Aerospace | 衛星星座、地面站與 AI 遙感分析',
+  desc='玉航天（香港）已依託合作衛星星座交付 10 個衛星分析試點，正將這套流程自動化為農易（AgriEasy）GeoAI 平台。姊妹公司 Alya Space 在巴西持有 6 個已獲許可的地面站站址及 216 顆衛星的 ITU 申報。',
+  ogdesc='立足香港，已依託合作衛星星座交付 10 個衛星分析試點，正自動化為農易平台；姊妹公司 Alya Space 持有巴西 6 個地面站站址與 216 顆衛星 ITU 申報。',
+  ogtitle='玉航天 Jade Aerospace · 從軌道到田間。', ogurl='https://jadeaerospace.com/zh-hant/',
+  skip='跳至正文', themeLabel='切換淺色 / 深色',
+  nav=[('#orbit','衛星星座'),('#ground','地面站'),('#field','農易'),('../demo/','演示'),('#proof','項目'),('#team','團隊')],
+  contact='聯絡我們',
+  rail=[('overview','簡介'),('orbit','軌道'),('ground','地面站'),('calibration','定標場'),('field','田間'),('proof','項目'),('timeline','歷程'),('team','團隊'),('contact','聯絡')],
+  railLabel='頁面導覽',
+  sceneL='玉航天 · 香港', sceneR='光學影像 · 灌溉農田',
+  h1='從軌道<br>到田間。',
+  lede='玉航天（香港）已依託合作衛星星座，為農業、林業和礦業交付 10 個衛星分析試點，目前正把這套流程自動化為農易（AgriEasy）GeoAI 平台。姊妹公司 Alya Space 持有 216 顆衛星的 ITU 申報，以及巴西 6 個已獲許可的 S/X 頻段地面站站址。首批衛星計劃於 2028 年發射。',
+  cta_demo='查看農易互動演示', cta_video='觀看 1 分鐘簡介', cta_contact='聯絡我們',
+  vid_h='一分鐘了解玉航天',
+  vid_p='聯合創辦人 Aila Raquel 與 Rhea Lau 介紹農易（AgriEasy）如何把合作衛星影像與 GeoAI 結合，服務銀行、保險機構與中小農戶，以及團隊已交付的 10 個試點與姊妹公司在巴西的地面站許可。',
+  vid_aria='玉航天創辦人一分鐘介紹影片（Aila Raquel 與 Rhea Lau）',
+  vid_play='播放 · 01:02',
+  vid_cap=('創辦人簡介 · 01:02','Aila Raquel &amp; Rhea Lau · 香港與巴西'),
+  vid_chapters=[('00:00',0,'創辦人','Aila Raquel（CEO）與 Rhea Lau（聯合創辦人兼 GeoAI CTO）'),
+                ('00:15',15.4,'農易平台','光學與雷達 GeoAI、銀行合規報告與農戶免費語音提醒'),
+                ('00:28',28.4,'項目進展','巴西空軍 Amazonia 4.0 冠軍，已交付 10 個咖啡、碳匯與礦業試點'),
+                ('00:40',39.6,'基礎設施','Alya Space 巴西 6 個地面站許可與 216 顆衛星星座規劃')],
+  vid_note='配英文字幕 · 1 分 02 秒',
+  collar=[('10','個試點已交付（合作衛星星座）',''),('6','個巴西已獲許可 S/X 頻段站址（Alya Space）',''),('216','顆衛星完成 ITU 申報設計（Alya Space）',''),('2028','首次衛星發射目標','plan')],
+  orbit_h='光學與雷達衛星組成的星座',
+  orbit_p='光學衛星看清地塊細節和作物長勢；雷達衛星晝夜成像、穿透雲層，雨季也不再是盲區。216 顆衛星設計與 ITU 申報由姊妹公司 Alya Space（巴西）與 Alya Nanosatellites（巴黎）持有。自有衛星發射之前，玉航天使用合作星座的數據開展工作。',
+  orbit_cap=('示意圖','星座概念'),
+  spec=[('星座','<span class="num">216</span> 顆衛星，<span class="num">24</span> 個軌道面',''),
+        ('每個軌道面','<span class="num">7</span> 顆光學 + <span class="num">2</span> 顆 SAR 雷達衛星',''),
+        ('光學','<span class="num">0.5 米</span>全色 + 近紅外',''),
+        ('雷達','穿透雲層，晝夜成像',''),
+        ('部署','分兩期：Alya-1 與 Alya-2，各 <span class="num">108</span> 顆',''),
+        ('ITU 申報','網絡代號 ALYASPC，由 Alya Space 經巴西 ANATEL 提交','已提交'),
+        ('頻率許可','ANATEL（由 Alya Space Brasil 持有）','已獲批'),
+        ('首次發射','<span class="num">2028</span> 年','目標')],
+  ground_h='南美的數據落腳點',
+  ground_p='姊妹公司 Alya Space 在巴西持有 6 個已獲許可的 S/X 頻段地面站站址。首站位於巴伊亞州圖卡諾，已完成總體規劃和建築方案；巴伊亞州政府支持在州科技園設立控制中心。',
+  ground_cap=('設計效果圖','圖卡諾地面站，巴伊亞州'),
+  bands=[('S 頻段','測控（TT&amp;C）'),('X 頻段','影像與載荷數據下傳'),('6 個站址','Alya Space 在巴西已獲許可'),('圖卡諾','總體規劃與建築方案已完成')],
+  strip=[('gs-front.jpg','設計效果圖','站房'),('gs-control.jpg','設計效果圖','控制室'),('orbit-salvador.jpg','衛星視角','沿海城市')],
+  calib_h='晴空下的定標場',
+  calib_p=['定標場位於巴西東北部半乾旱區的圖卡諾站址，全年雲量少，可安排的過境觀測次數多。',
+           '光學傳感器用地面反射靶標定標，SAR 雷達用角反射器定標。定標場服務我們自己的衛星，也可以為其他營運商提供定標服務。'],
+  field_h='從影像到結論',
+  field_p='玉航天正在香港研發農易（AgriEasy），使用合作光學與雷達衛星星座的數據，不必等自有衛星發射。GeoAI 模型把衛星影像和氣象數據變成可審計的合規報告，按面積提供給銀行、保險公司和出口商，同時向中小農戶免費推送語音和文字作物提示。',
+  channels=[('微信','中國內地'),('WhatsApp','巴西'),('短訊','通用')],
+  arch_head=('農易 GeoAI · 系統流程','香港 · 合作衛星星座'),
+  arch_steps=[('01','合作衛星與氣象數據源','大範圍光學篩查、穿雲 SAR 雷達監測，並在異常地塊按需調用 0.5 米商業光學影像。','試點在用',''),
+              ('02','玉航天 GeoAI 引擎','確定性 L1/L2 輻射與雷達定標，結合地塊分割、NDVI、水分脅迫、毀林核查與樹木計數模型。','研發中','plan')],
+  arch_out=[('機構客戶 · 按面積付費','合規與風控報告','面向銀行、保險公司與出口商的 EUDR 毀林核查、農險理賠核驗與碳匯 MRV 報告。'),
+            ('中小農戶 · 免費使用','手機直達的田間提醒','透過微信（中國內地）、WhatsApp（巴西）與短訊直達農戶的語音與文字提示。')],
+  arch_foot='已交付 <b class="num">10</b> 個試點', arch_link='打開互動演示',
+  arch_cap=('系統架構','農易 GeoAI · 從衛星到田間'),
+  index=[('農業','出苗率、種植邊界、長勢（NDVI）、土壤濕度、產量與成熟期'),
+         ('林業與碳匯','樹木計數、森林覆蓋與健康、EUDR 毀林核查、碳匯監測'),
+         ('礦業與地質','礦區持續監測、地面沉降、地質災害前後對比'),
+         ('災害','山火識別與火源分析、保險災後損失核查'),
+         ('海洋','船隻檢測、海岸線變化、養殖浮筏、赤潮綠潮'),
+         ('城市與資產','施工進度、原油儲量估算、機場動態、城市三維重建')],
+  proof_h='10 個試點項目已交付',
+  proof_p='每個試點都在合作光學與雷達衛星星座上走完了完整流程：數據採集、分析、編寫報告與交付。香港玉航天目前正把這套流程自動化為農易 v1 平台。',
+  cases=[('orbit-pivots.jpg','灌溉農田衛星光學影像','咖啡種植園','對比 4 年前與當前影像，證明沒有毀林。報告符合歐盟毀林法規（EUDR），也可提交給貸款方。'),
+         ('farmland.jpg','原生林冠與鄉村農地衛星光學影像','碳信用','對低收入農業社區補種的原生樹進行衛星計數與監測，報告成為碳信用買家認可的核查文件。'),
+         ('mine.jpg','礦區航拍監測影像','礦區監測','為巴西一個大型礦區按月持續監測，協調多家衛星營運商的數據，按時交付。')],
+  cases_note='客戶名稱受保密協議約束，不予公開。圖片僅作示意。',
+  pilot_k=('行業','數據','交付'),
+  pilot_v=[('出口合規','光學影像，相隔四年','EUDR 毀林核查報告'),('碳市場','光學影像，逐棵計數','供碳信用買家使用的核查報告'),('礦業，巴西','多家營運商的光學數據','每月監測報告')],
+  calib_svg=('光學反射靶標','SAR 角反射器','衛星過境','示意圖 · 非按比例'),
+  stages=('軌道 → 地面站','地面站 → 定標場','定標場 → 田間'),
+  sheet=[('orbit-pivots.jpg','影像 A','中心支軸噴灌'),('orbit-dam.jpg','影像 B','水壩與水庫'),('orbit-dunes.jpg','影像 C','沙丘與潟湖'),('orbit-fields.jpg','影像 D','農田拼塊')],
+  tl_h='七年的前期積累',
+  tl=[('2019','Alya Space 在巴西成立','獲巴西空軍 Amazonia 4.0 挑戰賽冠軍','已完成',''),
+      ('2020','與巴西空軍合作兩年','在 IEAv / DCTA 駐所驗證衛星方案','已完成',''),
+      ('2022','巴黎國際宇航大會發表論文','International Astronautical Congress (IAC)','已完成',''),
+      ('2023–24','星座完成設計並申報','Jianguo Chai、Ruoyu Li 加入；Alya Nanosatellites 在巴黎成立；經 ANATEL 完成 216 顆衛星 ITU 申報與 6 項巴西頻譜許可；G20 航天會議演講','已完成',''),
+      ('2025','玉航天在香港成立','2025 年 8 月在香港註冊；入選 Microsoft × HKSTP 共創計劃','已完成',''),
+      ('2026','10 個試點項目交付','巴西與非洲的咖啡 EUDR、原生樹碳匯、土地與礦業試點；Rhea Lau 加入香港玉航天；在 InnoCarnival 2026 與 AI Congress HK 進行現場演示','已完成','now'),
+      ('2027','農易 v1 與首個機構付費客戶','上線光學與雷達自動化 GeoAI 平台及微信、WhatsApp 提醒；簽約首個按面積付費的銀行、保險或出口機構客戶','計劃中','plan'),
+      ('2027','衛星、地面站與定標場合作','與合作夥伴推進首批衛星研製和圖卡諾地面站建設','計劃中','plan'),
+      ('2028','首次衛星發射','Alya Space 星座首批衛星發射目標','目標','plan')],
+  team_h='團隊',
+  team_p='Aila Raquel 與 Rhea Lau 在香港共同領導玉航天，推進農易 GeoAI 平台自動化研發；連同 Jianguo Chai 與 Ruoyu Li，團隊自 2023 年起已在巴西和非洲交付 10 個衛星項目。',
+  team=[('aila','Aila Raquel','創辦人兼 CEO','玉航天（香港）、Alya Space（巴西）與 Alya Nanosatellites（巴黎）創辦人。主導 216 顆衛星星座設計、ITU 申報及巴西 6 項地面站頻譜許可，曾獲巴西空軍 Amazonia 4.0 挑戰賽冠軍。'),
+        ('rhea','Rhea Lau','聯合創辦人兼 CTO · GeoAI','在香港主導農易 GeoAI 平台研發。擁有斯倫貝謝（SLB）美國授權機器學習專利，曾任輝固（Fugro）亞太區 GeoAI 負責人，亦曾在奧雅納（Arup）擔任工程師；蘇黎世聯邦理工學院（ETH Zurich）聯合碩士、帝國理工學院學士。'),
+        ('chai','Jianguo Chai','衛星與地面系統負責人','曾主持尼日利亞、委內瑞拉、巴基斯坦、阿爾及利亞等 20 多個衛星項目的地面站建設與測試，國際空間大學（ISU）空間科學碩士。'),
+        ('li','Ruoyu Li','COO · 遙感與數據營運','遙感工程師，新加坡國立大學應用地理資訊系統碩士；自 2023 年起負責全部 10 個已交付試點項目的多源光學、雷達與無人機數據處理。')],
+  hk_alt='玉航天在 InnoCarnival 2026 香港太空展區', hk_cap=('香港','InnoCarnival 2026 太空展區'),
+  crew=[('event-1.jpg','團隊參加航天行業活動'),('event-2.jpg','團隊在 Alya Space 展位'),('event-3.jpg','與合作夥伴合影')],
+  marks=['Microsoft × HKSTP 共創計劃','巴西空軍 IEAv / DCTA','Amazonia 4.0 挑戰賽冠軍','巴伊亞州政府','2022 巴黎國際宇航大會','2024 G20 航天會議'],
+  c_h='一起把這條鏈建起來',
+  c_p='我們正在與衛星製造商和發射服務商、地面站與定標場夥伴、衛星數據供應商，以及希望從衛星數據中獲得答案的銀行、保險公司和農業企業洽談合作。',
+  copy='複製電郵', f_name='姓名', f_email='電郵', f_org='機構', f_msg='留言', f_send='傳送',
+  foot='© 2026 玉航天有限公司 Jade Aerospace Limited · 香港',
+  fonts='family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap',
 )}
 
 def page(L):
@@ -209,8 +306,14 @@ def page(L):
     collar=''.join(f'<div class="{c}"><b>{n}</b><span>{t}</span></div>' for n,t,c in d['collar'])
     def tag(s):
         if not s: return ''
-        cls=' plan' if s in ('Target','目标') else ''
+        cls=' plan' if s in ('Target','目标','目標') else ''
         return f'<span class="tag{cls}">{s}</span>'
+    lang_items=[('en', p or './', 'EN', 'en'), ('zh', p+'zh/', '简', 'zh-Hans'), ('zh-hant', p+'zh-hant/', '繁', 'zh-Hant')]
+    lang_sw=''.join(
+        f'<span class="lang cur" aria-current="page">{lab}</span>' if code==L
+        else f'<a class="lang" href="{href}" hreflang="{hl}">{lab}</a>'
+        for code,href,lab,hl in lang_items
+    )
     vid_rows=''.join(f'<tr><th scope="row"><button type="button" class="vid-seek num" data-seek="{sec}">{ts}</button></th><td><b>{k}</b><span>{v}</span></td></tr>' for ts,sec,k,v in d['vid_chapters'])
     spec=''.join(f'<tr><th scope="row">{k}</th><td>{v}{tag(s)}</td></tr>' for k,v,s in d['spec'])
     bands=''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in d['bands'])
@@ -230,17 +333,17 @@ def page(L):
 <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1E3A40" stroke-width="1"/></pattern></defs>
 <rect width="1200" height="420" fill="url(#g)"/>
 <path d="M60 196 L1140 36" stroke="#51BAC1" stroke-width="1.5" stroke-dasharray="6 8" fill="none"/>
-<text class="lbl" x="980" y="96" fill="#51BAC1" font-family="Space Grotesk, Noto Sans SC, sans-serif" font-size="15" letter-spacing="1">{c[2]}</text>
+<text class="lbl" x="980" y="96" fill="#51BAC1" font-family="Space Grotesk, Noto Sans TC, Noto Sans SC, sans-serif" font-size="15" letter-spacing="1">{c[2]}</text>
 <g transform="translate(160 220)">
 <rect x="0" y="0" width="70" height="70" fill="#F2F5F4"/><rect x="80" y="0" width="70" height="70" fill="#B9CBC9"/><rect x="160" y="0" width="70" height="70" fill="#7F9A98"/><rect x="240" y="0" width="70" height="70" fill="#2C5158"/>
 <path d="M0 100 H310" stroke="#51BAC1" stroke-width="1"/><path d="M0 95 v10 M310 95 v10" stroke="#51BAC1" stroke-width="1"/>
-<text class="lbl" x="0" y="132" fill="#B9CBC9" font-family="Space Grotesk, Noto Sans SC, sans-serif" font-size="16">{c[0]}</text></g>
+<text class="lbl" x="0" y="132" fill="#B9CBC9" font-family="Space Grotesk, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16">{c[0]}</text></g>
 <g transform="translate(700 230)" fill="none" stroke="#F2F5F4" stroke-width="1.5">
 <path d="M0 60 L30 0 L60 60 Z"/><path d="M110 60 L140 0 L170 60 Z"/><path d="M220 60 L250 0 L280 60 Z"/>
 <path d="M30 0 V60 M140 0 V60 M250 0 V60" stroke="#51BAC1" stroke-width="1"/>
 <path d="M0 90 H280" stroke="#51BAC1" stroke-width="1"/><path d="M0 85 v10 M280 85 v10" stroke="#51BAC1" stroke-width="1"/>
-<text class="lbl" x="0" y="122" fill="#B9CBC9" stroke="none" font-family="Space Grotesk, Noto Sans SC, sans-serif" font-size="16">{c[1]}</text></g>
-<text class="lbl" x="28" y="44" fill="#7F9A98" font-family="Space Grotesk, Noto Sans SC, sans-serif" font-size="13" letter-spacing="1.5">{c[3].upper()}</text>
+<text class="lbl" x="0" y="122" fill="#B9CBC9" stroke="none" font-family="Space Grotesk, Noto Sans TC, Noto Sans SC, sans-serif" font-size="16">{c[1]}</text></g>
+<text class="lbl" x="28" y="44" fill="#7F9A98" font-family="Space Grotesk, Noto Sans TC, Noto Sans SC, sans-serif" font-size="13" letter-spacing="1.5">{c[3].upper()}</text>
 </svg><figcaption class="calib-legend"><span><i class="sw t"></i>{c[0]}</span><span><i class="sw r"></i>{c[1]}</span><span><i class="sw p"></i>{c[2]}</span><span>{c[3]}</span></figcaption></figure>'''
     sheet=''.join(f'<figure class="frame"><img src="{A}{f}" alt="{b}" loading="lazy"><figcaption><span>{a}</span><span>{b}</span></figcaption></figure>' for f,a,b in d['sheet'])
     tl=''.join(f'<li class="{c}"><span class="yr">{y}</span><b>{h}</b><span>{t}</span><span class="st">{s}</span></li>' for y,h,t,s,c in d['tl'])
@@ -272,6 +375,7 @@ def page(L):
 <meta name="twitter:image" content="https://jadeaerospace.com/assets/og-{L}.jpg?v=2">
 <link rel="alternate" hreflang="en" href="https://jadeaerospace.com/">
 <link rel="alternate" hreflang="zh-Hans" href="https://jadeaerospace.com/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://jadeaerospace.com/zh-hant/">
 <link rel="icon" href="{A}logo-jade.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -289,7 +393,7 @@ def page(L):
     <nav>
       {nav}
       <button type="button" class="theme" data-theme-toggle aria-label="{d['themeLabel']}" title="{d['themeLabel']}"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.3"/></svg></button>
-      <a class="lang" href="{d['other']}" hreflang="{d['otherhreflang']}">{d['otherlabel']}</a>
+      <span class="lang-sw" role="group" aria-label="Language">{lang_sw}</span>
       <a class="cta-top" href="#contact">{d['contact']}</a>
     </nav>
   </div>
@@ -478,6 +582,10 @@ def page(L):
 </body>
 </html>
 '''
+import os
+os.makedirs(root+'/zh', exist_ok=True)
+os.makedirs(root+'/zh-hant', exist_ok=True)
 open(root+'/index.html','w').write(page('en'))
 open(root+'/zh/index.html','w').write(page('zh'))
-print('built')
+open(root+'/zh-hant/index.html','w').write(page('zh-hant'))
+print('built en, zh, zh-hant')
