@@ -11,8 +11,8 @@ T = {
   desc='Jade Aerospace (Hong Kong) has delivered 10 satellite analysis pilots on partner constellations and is building that work into AgriEasy, a GeoAI platform. Sister company Alya Space holds six licensed ground station sites in Brazil and a 216-satellite ITU filing.',
   ogdesc='10 satellite analysis pilots delivered from Hong Kong on partner constellations, now being automated into AgriEasy. Sister company Alya Space holds 6 licensed Brazilian ground station sites and a 216-satellite ITU filing.',
   ogtitle='Jade Aerospace · From orbit to the field.', ogurl='https://jadeaerospace.com/',
-  skip='Skip to content', themeLabel='Switch light / dark',
-  nav=[('#orbit','Constellation'),('#ground','Ground stations'),('#field','AgriEasy'),('demo/','Demo'),('#proof','Work'),('#team','Team')],
+  skip='Skip to content', themeLabel='Switch light / dark', menuLabel='Toggle navigation menu',
+  nav=[('#overview','Overview'),('#orbit','Constellation'),('#ground','Ground stations'),('#field','AgriEasy'),('demo/','Demo'),('#proof','Work'),('#team','Team')],
   contact='Contact',
   rail=[('overview','Overview'),('orbit','Orbit'),('ground','Ground'),('calibration','Calibration'),('field','Field'),('proof','Proof'),('timeline','Timeline'),('team','Team'),('contact','Contact')],
   railLabel='Sections',
@@ -109,8 +109,8 @@ T = {
   desc='玉航天（香港）已依托合作卫星星座交付 10 个卫星分析试点，正把这套流程做成农易（AgriEasy）GeoAI 平台。姊妹公司 Alya Space 在巴西持有 6 个已获许可的地面站站址和 216 颗卫星的 ITU 申报。',
   ogdesc='立足香港，已依托合作卫星星座交付 10 个卫星分析试点，正自动化为农易平台；姊妹公司 Alya Space 持有巴西 6 个地面站站址与 216 颗卫星 ITU 申报。',
   ogtitle='玉航天 Jade Aerospace · 从轨道到田间。', ogurl='https://jadeaerospace.com/zh/',
-  skip='跳到正文', themeLabel='切换浅色 / 深色',
-  nav=[('#orbit','卫星星座'),('#ground','地面站'),('#field','农易'),('../demo/','演示'),('#proof','项目'),('#team','团队')],
+  skip='跳到正文', themeLabel='切换浅色 / 深色', menuLabel='打开或关闭导航菜单',
+  nav=[('#overview','简介'),('#orbit','卫星星座'),('#ground','地面站'),('#field','农易'),('../demo/','演示'),('#proof','项目'),('#team','团队')],
   contact='联系我们',
   rail=[('overview','简介'),('orbit','轨道'),('ground','地面站'),('calibration','定标场'),('field','田间'),('proof','项目'),('timeline','历程'),('team','团队'),('contact','联系')],
   railLabel='页面导航',
@@ -207,8 +207,8 @@ T = {
   desc='玉航天（香港）已依託合作衛星星座交付 10 個衛星分析試點，正將這套流程自動化為農易（AgriEasy）GeoAI 平台。姊妹公司 Alya Space 在巴西持有 6 個已獲許可的地面站站址及 216 顆衛星的 ITU 申報。',
   ogdesc='立足香港，已依託合作衛星星座交付 10 個衛星分析試點，正自動化為農易平台；姊妹公司 Alya Space 持有巴西 6 個地面站站址與 216 顆衛星 ITU 申報。',
   ogtitle='玉航天 Jade Aerospace · 從軌道到田間。', ogurl='https://jadeaerospace.com/zh-hant/',
-  skip='跳至正文', themeLabel='切換淺色 / 深色',
-  nav=[('#orbit','衛星星座'),('#ground','地面站'),('#field','農易'),('../demo/','演示'),('#proof','項目'),('#team','團隊')],
+  skip='跳至正文', themeLabel='切換淺色 / 深色', menuLabel='開啟或關閉導覽選單',
+  nav=[('#overview','簡介'),('#orbit','衛星星座'),('#ground','地面站'),('#field','農易'),('../demo/','演示'),('#proof','項目'),('#team','團隊')],
   contact='聯絡我們',
   rail=[('overview','簡介'),('orbit','軌道'),('ground','地面站'),('calibration','定標場'),('field','田間'),('proof','項目'),('timeline','歷程'),('team','團隊'),('contact','聯絡')],
   railLabel='頁面導覽',
@@ -302,6 +302,8 @@ T = {
 def page(L):
     d=T[L]; p=d['p']; A=p+'assets/'
     nav=''.join(f'<a href="{h}">{t}</a>' for h,t in d['nav'])
+    tl_lab={'en':'Timeline','zh':'历程','zh-hant':'歷程'}[L]
+    mob_nav=''.join(f'<a href="{h}" data-drawer-link>{t}</a>' for h,t in d['nav']+[( '#timeline', tl_lab )])
     rail=''.join(f'<li><a href="#{i}">{t}</a></li>' for i,t in d['rail'])
     collar=''.join(f'<div class="{c}"><b>{n}</b><span>{t}</span></div>' for n,t,c in d['collar'])
     def tag(s):
@@ -314,7 +316,7 @@ def page(L):
         else f'<a class="lang" href="{href}" hreflang="{hl}">{lab}</a>'
         for code,href,lab,hl in lang_items
     )
-    vid_rows=''.join(f'<tr><th scope="row"><button type="button" class="vid-seek num" data-seek="{sec}">{ts}</button></th><td><b>{k}</b><span>{v}</span></td></tr>' for ts,sec,k,v in d['vid_chapters'])
+    vid_rows=''.join(f'<tr class="vid-row" data-seek="{sec}"><th scope="row"><button type="button" class="vid-seek num" data-seek="{sec}">{ts}</button></th><td><b>{k}</b><span>{v}</span></td></tr>' for ts,sec,k,v in d['vid_chapters'])
     spec=''.join(f'<tr><th scope="row">{k}</th><td>{v}{tag(s)}</td></tr>' for k,v,s in d['spec'])
     bands=''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in d['bands'])
     strip=''.join(f'<figure><div class="frame"><img src="{A}{f}" alt="{c2}" loading="lazy"></div><figcaption class="cap"><span>{c1}</span><b>{c2}</b></figcaption></figure>' for f,c1,c2 in d['strip'])
@@ -395,7 +397,14 @@ def page(L):
       <button type="button" class="theme" data-theme-toggle aria-label="{d['themeLabel']}" title="{d['themeLabel']}"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.3"/></svg></button>
       <span class="lang-sw" role="group" aria-label="Language">{lang_sw}</span>
       <a class="cta-top" href="#contact">{d['contact']}</a>
+      <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mob-drawer" aria-label="{d['menuLabel']}" title="{d['menuLabel']}"><svg class="ic-open" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><svg class="ic-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
     </nav>
+  </div>
+  <div class="mob-drawer" id="mob-drawer" hidden>
+    <div class="mob-drawer-in">
+      <div class="mob-links">{mob_nav}</div>
+      <a class="btn mob-cta" href="#contact" data-drawer-link>{d['contact']} {ARROW}</a>
+    </div>
   </div>
 </header>
 

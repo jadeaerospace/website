@@ -54,7 +54,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;margin:0;letter-spacing:-.025em
 .topbar{
   position:sticky;top:0;z-index:30;
   border-bottom:1px solid var(--rule);
-  background:rgba(6,20,24,.96);
+  background:#061418;
 }
 .topbar-in{
   max-width:1240px;margin:0 auto;padding:13px clamp(16px,3vw,32px);
@@ -67,6 +67,14 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;margin:0;letter-spacing:-.025em
   font:500 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);
 }
 .top-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (max-width:640px){
+  .topbar-in{padding:9px 14px;gap:8px;flex-wrap:nowrap}
+  .brand{gap:8px;flex:none}
+  .brand img{height:22px}
+  .brand .sep,.brand span{display:none}
+  .top-links{gap:6px;flex-wrap:nowrap}
+  .top-links .btn.sm{padding:7px 9px;font-size:10.5px;min-height:36px;white-space:nowrap}
+}
 
 /* Buttons */
 .btn{
@@ -144,7 +152,13 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;margin:0;letter-spacing:-.025em
 .tab-btn[aria-selected="true"]{background:var(--jade);color:var(--on-jade);font-weight:600}
 @media (max-width:640px){
   .tabs{width:100%}
-  .tab-btn{flex:1 1 auto;text-align:center;padding:9px 10px;font-size:11px}
+  .tab-btn{flex:1 1 auto;text-align:center;padding:12px 10px;font-size:11.5px;min-height:44px}
+  .parcel-btn{padding:12px 13px;min-height:48px}
+  .sc-btn{padding:11px 12px;min-height:48px}
+  .play-btn{width:46px;height:46px;flex:0 0 46px}
+  .speed-btn{padding:6px 10px;min-height:32px}
+  .quick-group{width:100%}
+  .quick-group .btn{flex:1;padding:9px 8px;min-height:38px}
 }
 
 /* Panels & grids */
@@ -218,9 +232,15 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;margin:0;letter-spacing:-.025em
 .cmp-label.l{left:14px}
 .cmp-label.r{right:14px;border-color:var(--jade);color:var(--jade)}
 @media (max-width:560px){
-  .cmp-label{font-size:9.5px;padding:4px 7px;top:10px}
-  .cmp-label.l{left:10px}
-  .cmp-label.r{right:10px}
+  .cmp{aspect-ratio:4/3}
+  .cmp-handle{width:44px;height:44px}
+  .cmp-label{font-size:9px;padding:3px 6px;top:8px;letter-spacing:.04em}
+  .cmp-label.l{left:8px}
+  .cmp-label.r{right:8px}
+  .cmp-hint{bottom:8px;font-size:9.5px;padding:3px 8px}
+  .canopy-stats{grid-template-columns:1fr}
+  .canopy-stats div{border-left:0;border-top:1px solid var(--rule)}
+  .canopy-stats div:first-child{border-top:0}
 }
 
 .cmp-hint{
